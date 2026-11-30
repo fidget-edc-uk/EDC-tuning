@@ -338,6 +338,7 @@ header.top{border-top:3px solid var(--accent);background:color-mix(in srgb,var(-
 .utrk .trk{fill:var(--muted);opacity:.35}.utrk .trk.on{fill:var(--accent);opacity:1}.utrk .rid{stroke:var(--surface-2);stroke-width:1.2}
 .utrk .lead{stroke:var(--line);stroke-width:1}.utrk .lead.on{stroke:var(--accent)}.utrk .lbl{font:600 10.5px var(--mono,monospace);fill:var(--muted)}.utrk .lbl.on{fill:var(--fg)}
 .utrk-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.86rem}.utrk-list li{display:grid;grid-template-columns:5.5em 1fr;gap:8px;color:var(--muted)}.utrk-list li.on{color:var(--fg)}.utrk-list b{color:inherit}
+.utrk.compact{grid-template-columns:1fr;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}.utrk.compact figure{max-width:210px;width:100%;margin:0 auto}
 @media (max-width:560px){.utrk{grid-template-columns:1fr}.utrk figure{max-width:220px;margin:0 auto}}
 </style>
 </head>
@@ -2068,7 +2069,7 @@ function renderUgList(){
 }
 // MOT Groove Ultra push-face track plate, drawn from a photo of the plate. Columns left to right.
 const UTRK=[['A',['A'],'Row of bumps'],['F · Z2',['F','Z2'],'Smooth channel, one bump, then a thin smooth line'],['B · E1 · E2',['B','E1','E2'],'Small bumps, then a long row of big bumps'],['D · Z1',['D','Z1'],'Smooth channel, one bump, then fine ridges'],['C',['C'],'Twisted ridges']];
-function uTracks(holes){
+function uTracks(holes,compact){
   const on=i=>!holes||UTRK[i][1].some(h=>holes.includes(h));
   const X=[66,87,110,130,149].map(x=>x+20),LX=[22,76,130,184,238];
   const g=(i,body)=>`<g class="trk${on(i)?' on':''}">${body}</g>`;
@@ -2084,7 +2085,7 @@ function uTracks(holes){
   o+=g(4,bar(X[4],80,210,10)+Array.from({length:18},(_,k)=>`<line x1="${X[4]-5}" x2="${X[4]+5}" y1="${86+k*7}" y2="${80+k*7}" class="rid"/>`).join(''));
   // labels
   o+=UTRK.map(([n],i)=>`<line x1="${X[i]}" y1="318" x2="${LX[i]}" y2="334" class="lead${on(i)?' on':''}"/><text x="${LX[i]}" y="348" text-anchor="middle" class="lbl${on(i)?' on':''}">${n.replace(/ · /g,'/')}</text>`).join('');
-  return `<div class="utrk"><figure><svg viewBox="0 0 260 356" role="img" aria-label="Groove Ultra push-face track plate, columns left to right: ${UTRK.map(t=>t[0]+': '+t[2]).join('; ')}">${o}</svg></figure>
+  return `<div class="utrk${compact?' compact':''}"><figure><svg viewBox="0 0 260 356" role="img" aria-label="Groove Ultra push-face track plate, columns left to right: ${UTRK.map(t=>t[0]+': '+t[2]).join('; ')}">${o}</svg></figure>
   <div style="display:grid;gap:8px;align-content:start"><span class="label">${holes?'Push-face tracks, left to right':'Left to right'}</span>
   <ul class="utrk-list">${UTRK.map(([n,,d],i)=>`<li class="${on(i)?'on':''}"><b>${n}</b>${d}</li>`).join('')}</ul>
   <p class="muted" style="font-size:.78rem">Drawn from a photo of the track plate, oriented as photographed.${holes?' Highlighted tracks have a bead running in them in this setup.':''}</p></div></div>`;
@@ -2121,7 +2122,7 @@ function renderUgBuild(){
   $('#ugctl').innerHTML=`<div class="head"><span class="src ours" style="justify-self:start">Your build</span><h2>Build your own</h2><p class="muted">Start from one of the card's setups, then fill or empty holes and choose the bead and spring for each one.</p></div>
    <div class="row" style="display:grid;gap:5px"><span class="label">Start from: straight push face</span><select id="ugfromP">${opt(UPS,ub.fromP)}</select></div>
    <div class="row" style="display:grid;gap:5px"><span class="label">Start from: rotating face</span><select id="ugfromR">${opt(URS,ub.fromR)}</select></div>
-   <div class="row" style="display:grid;gap:6px"><span class="label">Straight push face holes</span>${uHoleRows('push',UPUSH)}</div>
+   <div class="row" style="display:grid;gap:6px"><span class="label">Straight push face holes</span>${uHoleRows('push',UPUSH)}${uTracks(uKeys(ub.push),1)}</div>
    <div class="row" style="display:grid;gap:6px"><span class="label">Rotating face holes</span>${uHoleRows('rot',UROT)}</div>
    <p class="muted" style="font-size:.8rem">Each bead and spring list has the Groove Ultra box first, then your own tuning box. The Ultra takes 3 mm beads, so other sizes may sit loose or not fit. Before fitting one of your springs, stand it next to the stock spring it replaces: a much longer one may stop the face closing. Your springs' stiffness is estimated from wire and length, not tested against the Ultra's own springs.</p>`;
   const C=$('#ugctl');
@@ -2145,7 +2146,6 @@ function renderUgBuild(){
    <div class="split">${drawBox(uDiagram(P,R),ULEG,'Coloured holes get a spring and bead.')}
    <div style="display:grid;gap:16px;align-content:start">${uFaceBlock('Straight push face','',pp,ub.push)}${uFaceBlock('Rotating face','',rp,ub.rot)}
    <div style="display:grid;gap:6px"><span class="label">You'll need</span>${uParts(ub)}</div></div></div>
-   ${uTracks(P)}
    ${uSims()}
    ${uSteps(ub)}`;
   uMount($('#ugout'),{push:{...ub.push},rot:{...ub.rot}});
