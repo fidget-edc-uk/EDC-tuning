@@ -332,6 +332,13 @@ header.top{border-top:3px solid var(--accent);background:color-mix(in srgb,var(-
 .txl button[aria-current="true"]{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 #g-groove:not([data-model="ultra"]) .gv-ultra{display:none!important}#g-groove[data-model="ultra"] .gv-orig{display:none!important}
 .cats{display:grid;gap:22px;max-width:980px}.cat{display:grid;gap:10px}.cat h2{font-size:1.15rem}
+.utrk{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:18px;align-items:start;margin-top:14px}
+.utrk figure{margin:0}.utrk svg{width:100%;height:auto;display:block}
+.utrk .plate{fill:var(--surface-2);stroke:var(--line);stroke-width:2}.utrk .rail{fill:none;stroke:var(--line);stroke-width:1.5}
+.utrk .trk{fill:var(--muted);opacity:.35}.utrk .trk.on{fill:var(--accent);opacity:1}.utrk .rid{stroke:var(--surface-2);stroke-width:1.2}
+.utrk .lead{stroke:var(--line);stroke-width:1}.utrk .lead.on{stroke:var(--accent)}.utrk .lbl{font:600 10.5px var(--mono,monospace);fill:var(--muted)}.utrk .lbl.on{fill:var(--fg)}
+.utrk-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.86rem}.utrk-list li{display:grid;grid-template-columns:5.5em 1fr;gap:8px;color:var(--muted)}.utrk-list li.on{color:var(--fg)}.utrk-list b{color:inherit}
+@media (max-width:560px){.utrk{grid-template-columns:1fr}.utrk figure{max-width:220px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -475,6 +482,7 @@ header.top{border-top:3px solid var(--accent);background:color-mix(in srgb,var(-
           </ul>
         </div>
       </div>
+      <div class="gv-ultra card" id="ugtrk" style="margin-bottom:16px"></div>
       <div class="kitgrid gv-ultra">
         <div style="display:grid;gap:10px"><h2>In the box</h2>
           <a href="groove/ultra_box.jpg" target="_blank" rel="noopener"><img src="groove/ultra_box.jpg" alt="Groove Ultra tuning box with English labels on each compartment" loading="lazy" style="width:100%;max-width:420px;height:auto;border-radius:12px;display:block"></a>
@@ -2058,12 +2066,37 @@ function renderUgList(){
   $('#ugitems').querySelectorAll('[data-ugp]').forEach(b=>b.addEventListener('click',()=>{uPush=b.dataset.ugp;renderUgList();renderUgSheet();}));
   $('#ugitems').querySelectorAll('[data-ugr]').forEach(b=>b.addEventListener('click',()=>{uRot=b.dataset.ugr;renderUgList();renderUgSheet();}));
 }
+// MOT Groove Ultra push-face track plate, drawn from a photo of the plate. Columns left to right.
+const UTRK=[['A',['A'],'Row of bumps'],['F · Z2',['F','Z2'],'Smooth channel, one bump, then a thin smooth line'],['B · E1 · E2',['B','E1','E2'],'Small bumps, then a long row of big bumps'],['D · Z1',['D','Z1'],'Smooth channel, one bump, then fine ridges'],['C',['C'],'Twisted ridges']];
+function uTracks(holes){
+  const on=i=>!holes||UTRK[i][1].some(h=>holes.includes(h));
+  const X=[66,87,110,130,149].map(x=>x+20),LX=[22,76,130,184,238];
+  const g=(i,body)=>`<g class="trk${on(i)?' on':''}">${body}</g>`;
+  const dot=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`;
+  const bar=(x,y0,y1,w)=>`<rect x="${x-w/2}" y="${y0}" width="${w}" height="${y1-y0}" rx="${w/2}"/>`;
+  let o='';
+  // plate and side rails
+  o+=`<rect x="30" y="10" width="200" height="305" rx="100" class="plate"/><rect x="40" y="102" width="20" height="90" rx="10" class="rail"/><rect x="190" y="102" width="20" height="90" rx="10" class="rail"/>`;
+  o+=g(0,bar(X[0],88,236,7)+[92,112,135,157,180,202,227].map(y=>dot(X[0],y,7)).join(''));
+  o+=g(1,dot(X[1],30,6)+bar(X[1],30,140,10)+dot(X[1],152,7)+bar(X[1],152,277,4)+dot(X[1],277,6));
+  o+=g(2,dot(X[2],40,5)+bar(X[2],40,262,5)+[52,62,72].map(y=>dot(X[2],y,4)).join('')+[95,116,137,158,179,200,221,242,262].map(y=>dot(X[2],y,7)).join(''));
+  o+=g(3,dot(X[3],28,6)+bar(X[3],28,137,10)+dot(X[3],143,7)+bar(X[3],150,285,6)+Array.from({length:44},(_,k)=>`<line x1="${X[3]-3}" x2="${X[3]+3}" y1="${153+k*3}" y2="${153+k*3}" class="rid"/>`).join(''));
+  o+=g(4,bar(X[4],80,210,10)+Array.from({length:18},(_,k)=>`<line x1="${X[4]-5}" x2="${X[4]+5}" y1="${86+k*7}" y2="${80+k*7}" class="rid"/>`).join(''));
+  // labels
+  o+=UTRK.map(([n],i)=>`<line x1="${X[i]}" y1="318" x2="${LX[i]}" y2="334" class="lead${on(i)?' on':''}"/><text x="${LX[i]}" y="348" text-anchor="middle" class="lbl${on(i)?' on':''}">${n.replace(/ · /g,'/')}</text>`).join('');
+  return `<div class="utrk"><figure><svg viewBox="0 0 260 356" role="img" aria-label="Groove Ultra push-face track plate, columns left to right: ${UTRK.map(t=>t[0]+': '+t[2]).join('; ')}">${o}</svg></figure>
+  <div style="display:grid;gap:8px;align-content:start"><span class="label">${holes?'Push-face tracks, left to right':'Left to right'}</span>
+  <ul class="utrk-list">${UTRK.map(([n,,d],i)=>`<li class="${on(i)?'on':''}"><b>${n}</b>${d}</li>`).join('')}</ul>
+  <p class="muted" style="font-size:.78rem">Drawn from a photo of the track plate, oriented as photographed.${holes?' Highlighted tracks have a bead running in them in this setup.':''}</p></div></div>`;
+}
+{const t=document.getElementById('ugtrk');if(t)t.innerHTML='<h2 style="margin-bottom:10px">Push-face tracks</h2>'+uTracks();}
 function renderUgSheet(){const p=UPS.find(x=>x.id===uPush),r=URS.find(x=>x.id===uRot),st={push:uPreset(p),rot:uPreset(r)};
   const el=$('#ugsheet');
   el.innerHTML=`<div class="head"><span class="label">MOT Groove Ultra · ${p.factory&&r.factory?'out of the box':p.factory?'push: out of the box, turn: from the card':r.factory?'push: from the card, turn: out of the box':'from the card'}</span><h2>Push: ${esc(p.n)} · Turn: ${esc(r.n)}</h2></div>
    <div class="split">${drawBox(uDiagram(p.holes,r.holes),ULEG,'Drawn from the card\'s hole map. Coloured holes get a spring and bead.')}
    <div style="display:grid;gap:16px;align-content:start">${uFaceBlock('Straight push face',p.feel,p.pat,st.push)}${uFaceBlock('Rotating face',r.feel,r.pat,st.rot)}
    <p class="muted" style="font-size:.8rem">${p.factory&&r.factory?'Both faces are the confirmed out-of-the-box tune.':`${p.factory||r.factory?'The out-of-the-box face is the confirmed stock tune. ':''}The card gives the holes but not the bead or spring for each, so card setups use our defaults: zirconia on the custom high-pitch spring in the click holes, and Teflon on the short spring in the Z damping holes.`}</p></div></div>
+   ${uTracks(p.holes)}
    ${uSims()}
    ${uSteps(st)}
    <div class="nav"><button class="btn" data-ugbuild>Customise in Build your own</button></div>`;
@@ -2112,6 +2145,7 @@ function renderUgBuild(){
    <div class="split">${drawBox(uDiagram(P,R),ULEG,'Coloured holes get a spring and bead.')}
    <div style="display:grid;gap:16px;align-content:start">${uFaceBlock('Straight push face','',pp,ub.push)}${uFaceBlock('Rotating face','',rp,ub.rot)}
    <div style="display:grid;gap:6px"><span class="label">You'll need</span>${uParts(ub)}</div></div></div>
+   ${uTracks(P)}
    ${uSims()}
    ${uSteps(ub)}`;
   uMount($('#ugout'),{push:{...ub.push},rot:{...ub.rot}});
