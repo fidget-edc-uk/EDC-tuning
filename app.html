@@ -2068,7 +2068,7 @@ function renderUgList(){
   $('#ugitems').querySelectorAll('[data-ugr]').forEach(b=>b.addEventListener('click',()=>{uRot=b.dataset.ugr;renderUgList();renderUgSheet();}));
 }
 // MOT Groove Ultra push-face track plate, drawn from a photo of the plate. Columns left to right.
-const UTRK=[['A',['A'],'Row of bumps'],['F · Z2',['F','Z2'],'Smooth channel, one bump, then a thin smooth line'],['B · E1 · E2',['B','E1','E2'],'Small bumps, then a long row of big bumps'],['D · Z1',['D','Z1'],'Smooth channel, one bump, then fine ridges'],['C',['C'],'Twisted ridges']];
+const UTRK=[['A',['A'],'Shorter row of evenly spaced bumps, longer pocket at the bottom'],['F · Z2',['F','Z2'],'Smooth channel, one bump, then a thin smooth line'],['B · E1 · E2',['B','E1','E2'],'Small ball at the top, then a long row of evenly spaced big bumps'],['D · Z1',['D','Z1'],'Smooth channel, one bump, then fine ridges'],['C',['C'],'Twisted ridges']];
 function uTracks(holes,compact){
   const on=i=>!holes||UTRK[i][1].some(h=>holes.includes(h));
   const X=[66,87,110,130,149].map(x=>x+20),LX=[22,76,130,184,238];
@@ -2078,11 +2078,12 @@ function uTracks(holes,compact){
   let o='';
   // plate and side rails
   o+=`<rect x="30" y="10" width="200" height="305" rx="100" class="plate"/><rect x="40" y="102" width="20" height="90" rx="10" class="rail"/><rect x="190" y="102" width="20" height="90" rx="10" class="rail"/>`;
-  o+=g(0,bar(X[0],88,236,7)+[92,112,135,157,180,202,227].map(y=>dot(X[0],y,7)).join(''));
-  o+=g(1,dot(X[1],30,6)+bar(X[1],30,140,10)+dot(X[1],152,7)+bar(X[1],152,277,4)+dot(X[1],277,6));
-  o+=g(2,dot(X[2],40,5)+bar(X[2],40,262,5)+[52,62,72].map(y=>dot(X[2],y,4)).join('')+[95,116,137,158,179,200,221,242,262].map(y=>dot(X[2],y,7)).join(''));
-  o+=g(3,dot(X[3],28,6)+bar(X[3],28,137,10)+dot(X[3],143,7)+bar(X[3],150,285,6)+Array.from({length:44},(_,k)=>`<line x1="${X[3]-3}" x2="${X[3]+3}" y1="${153+k*3}" y2="${153+k*3}" class="rid"/>`).join(''));
-  o+=g(4,bar(X[4],80,210,10)+Array.from({length:18},(_,k)=>`<line x1="${X[4]-5}" x2="${X[4]+5}" y1="${86+k*7}" y2="${80+k*7}" class="rid"/>`).join(''));
+  // positions measured from the photo (top to bottom)
+  o+=g(0,bar(X[0],95,228,5)+[95,117,139,161,183,206].map(y=>dot(X[0],y,8)).join('')+`<ellipse cx="${X[0]}" cy="228" rx="8" ry="10"/>`);
+  o+=g(1,dot(X[1],24,6)+bar(X[1],24,134,14)+dot(X[1],152,8)+bar(X[1],152,281,7)+dot(X[1],281,7.5));
+  o+=g(2,dot(X[2],41,5)+bar(X[2],41,264,6)+[52,74,95,117,139,161,183,206,228,250].map(y=>dot(X[2],y,8)).join('')+dot(X[2],264,5));
+  o+=g(3,dot(X[3],25,6.5)+bar(X[3],25,138,13)+dot(X[3],145,8)+bar(X[3],158,281,12)+dot(X[3],281,6.5)+Array.from({length:30},(_,k)=>`<line x1="${X[3]-6}" x2="${X[3]+6}" y1="${161+k*4}" y2="${161+k*4}" class="rid"/>`).join(''));
+  o+=g(4,bar(X[4],79,199,15)+Array.from({length:19},(_,k)=>`<line x1="${X[4]-7}" x2="${X[4]+7}" y1="${87+k*6}" y2="${81+k*6}" class="rid"/>`).join(''));
   // labels
   o+=UTRK.map(([n],i)=>`<line x1="${X[i]}" y1="318" x2="${LX[i]}" y2="334" class="lead${on(i)?' on':''}"/><text x="${LX[i]}" y="348" text-anchor="middle" class="lbl${on(i)?' on':''}">${n.replace(/ · /g,'/')}</text>`).join('');
   return `<div class="utrk${compact?' compact':''}"><figure><svg viewBox="0 0 260 356" role="img" aria-label="Groove Ultra push-face track plate, columns left to right: ${UTRK.map(t=>t[0]+': '+t[2]).join('; ')}">${o}</svg></figure>
