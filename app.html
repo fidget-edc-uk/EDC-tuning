@@ -373,7 +373,7 @@ header.top{border-top:3px solid var(--accent);background:color-mix(in srgb,var(-
         <button class="tab" role="tab" data-tab="build" aria-selected="false">Build your own</button>
         <button class="tab" role="tab" data-tab="parts" aria-selected="false">Parts &amp; tips</button>
       </div>
-      <div class="tabs" role="tablist" aria-label="YY EDC Heart Feather sections" data-g="hf">
+      <div class="tabs" role="tablist" aria-label="YY EDC Heart Feather and Heart Flutter sections" data-g="hf">
         <button class="tab" role="tab" data-tab="setups" aria-selected="true">Setups</button>
         <button class="tab" role="tab" data-tab="build" aria-selected="false">Build your own</button>
         <button class="tab" role="tab" data-tab="parts" aria-selected="false">Parts &amp; tips</button>
@@ -766,7 +766,7 @@ header.top{border-top:3px solid var(--accent);background:color-mix(in srgb,var(-
     <p class="note">Videos by EndlessGO.</p>
   </section>
 </main>
-<footer><div class="wrap">Unofficial guides. TITA Pro is made by PEL Studio, Groove by MOT, Aura Sand by Peacock, Creation Mountain and Shuriken by JJ EDC, Polar Front by DR EDC, Heart Feather by YY EDC, the Suan QS Spinner by E-Go, and the Blade Spinner by Freak Mech Studio.</div></footer>
+<footer><div class="wrap">Unofficial guides. TITA Pro is made by PEL Studio, Groove by MOT, Aura Sand by Peacock, Creation Mountain and Shuriken by JJ EDC, Polar Front by DR EDC, Heart Feather and Heart Flutter by YY EDC, the Suan QS Spinner by E-Go, and the Blade Spinner by Freak Mech Studio.</div></footer>
 
 <script>
 /* ---------- Data ---------- */
@@ -1274,14 +1274,32 @@ function aDiagram(m,mods){
   return s+'</svg>';
 }
 const ALEG=`<div class="legend"><span><i style="background:#fff"></i>N52 magnet</span><span><i style="background:#dfe7ee"></i>N45 magnet</span><span><i style="background:#f1e3c8"></i>N42 magnet</span><span><i style="background:none;border:2px solid #7d828a"></i>Metal spacer under it</span><span><i style="background:none;border:2px dashed #3f8fd2"></i>PVC washer</span><span><i style="background:var(--sideB)"></i>Halfmoon spacer</span><span><i style="background:#2a2c30"></i>Halfmoon pad: a full disc covers the magnet when it's on the back; a dark rim when it's in the gap</span><span>Drawn from the back of each card</span></div>`;
-const cdesc=c=>`${c.g} 8 × ${c.t} mm${c.metal?` on a ${c.metal} mm metal spacer`:''}${c.pvc?', on a 0.5 mm PVC washer':''}${c.hm==='spacer'?', halfmoon spacer':c.hm==='pad'?', halfmoon pad':c.hm==='padback'?', halfmoon pad behind it':''}`;
+const cdesc=c=>`${slotN(c,8)}${c.metal?` on a ${c.metal} mm metal spacer`:''}${c.pvc?', on a 0.5 mm PVC washer':''}${c.hm==='spacer'?', halfmoon spacer':c.hm==='pad'?', halfmoon pad':c.hm==='padback'?', halfmoon pad behind it':''}`;
 // Strength model. Grade: pull goes with remanence squared, so N45 is about 0.86 of N52. Thickness, halfmoon
 // pieces and the 0.2 mm metal spacer are scaled so the guide's setups land in the order its comparisons give
 // (stock > N45 on halfmoon spacers ≈ thick N52 on pads > N52 on pads). Relative, not measured.
 // Magnets you own on top of what came in the box
 const OWN={'N42 8 × 2 mm':20};
+// Magnets you have across your sliders (stock and spares). Size is diameter × thickness.
+const MYMAGS=[
+ {id:'m52_8x25',g:'N52',d:8,t:2.5,from:'Aura, Polar Front'},
+ {id:'m52_8x2',g:'N52',d:8,t:2,from:'Aura, Polar Front, Creation Mountain / Shuriken'},
+ {id:'m42_8x2',g:'N42',d:8,t:2,from:'your spares'},
+ {id:'m45_7x3',g:'N45',d:7,t:3,from:'Heart Feather / Flutter'},
+ {id:'m35_7x3',g:'N35',d:7,t:3,from:'Creation Mountain / Shuriken'},
+ {id:'m35_5x3',g:'N35',d:5,t:3,from:'Creation Mountain / Shuriken, JJ EDC spares'},
+ {id:'m25_5x3',g:'N25',d:5,t:3,from:'Heart Feather / Flutter'},
+ {id:'m52_5x2',g:'N52',d:5,t:2,from:'Polar Front'}];
+const MYM=Object.fromEntries(MYMAGS.map(m=>[m.id,m]));
+const MGR={N52:1,N45:.93,N42:.91,N35:.83,N25:.71};
+const magN=m=>`${m.g} ${m.d} × ${m.t} mm`;
+const magMom=m=>MGR[m.g]*m.d*m.d*m.t; // relative pull from grade and size, same model as the JJ guide
+const slotN=(c,d)=>c.x&&MYM[c.x]?magN(MYM[c.x]):`${c.g} ${d} × ${c.t} mm`;
+const MYFIT='Magnets from your other sliders: before fitting one, check it fits the magnet pocket in width (diameter) and depth (thickness). Too wide won\'t go in, too thick sits proud and rubs, and too thin may rattle. Taking magnets out of another slider leaves that one short until you put them back. Strength for these is an estimate from grade and size.';
+function myMagChips(attr,cur,skip){const L=MYMAGS.filter(m=>!(skip&&skip(m)));return L.length?`<div style="display:grid;gap:4px"><span class="muted" style="font-size:.78rem">Or a magnet from your other sliders</span><div class="chips">${L.map(m=>`<button class="chip" ${attr} data-v="${m.id}" aria-pressed="${cur===m.id}">${magN(m)} · ${m.from}</button>`).join('')}</div></div>`:'';}
+const myFitNote=()=>`<p class="muted" style="font-size:.8rem">${MYFIT}</p>`;
 const AF={g:{N52:1,N45:.86,N42:.83},t:{2.5:1,2:.85},hm:{none:1,spacer:.92,pad:.66,padback:1},metal:{0:1,.1:.9,.2:.8,.3:.7}}; // a spacer under an Aura magnet weakens it
-const cStr=c=>AF.g[c.g]*AF.t[c.t]*AF.hm[c.hm||'none']*AF.metal[c.metal||0]*(c.pvc?.6:1); // stock 8 side pads sit behind the magnet
+const cStr=c=>(c.x&&MYM[c.x]?magMom(MYM[c.x])/magMom({g:'N52',d:8,t:2.5}):AF.g[c.g]*AF.t[c.t])*AF.hm[c.hm||'none']*AF.metal[c.metal||0]*(c.pvc?.6:1); // stock 8 side pads sit behind the magnet
 const aStr=m=>Math.pow(cStr(m.c6),.75)*Math.pow(cStr(m.c8)/.92,.25);
 const AREF=Math.pow(1,.75)*Math.pow(.85/.92,.25); // out of the box = 100%
 const aRel=m=>aStr(m)/AREF;
@@ -1403,34 +1421,35 @@ const AEFF={g:{N52:'N52 grade: about 15% more pull than N45. Firmer holds and a 
  metal:{.2:'0.2 mm metal spacer: sits under the magnet and adds strength.',0:''},
  pvc:{1:'PVC washer: adds 0.5 mm of gap between the magnet and the other card, so a noticeably softer hold.',0:''},
  hm:{padback:'Halfmoon pad behind the magnet, as on the stock 8 side: it doesn\'t weaken the pull.',pad:'Halfmoon pad in the gap: adds gap between the magnets, so softer, quieter holds.',spacer:'Plastic halfmoon spacer: thin, so it softens the pull only slightly.',none:''}};
-function abSide(side,label){const c=ab[side];return `<div class="row" style="display:grid;gap:8px"><span class="label">${label} · corner magnets ×4</span>${AOPT.map(([k,l,o])=>`<div style="display:grid;gap:4px"><span class="muted" style="font-size:.78rem">${l}</span><div class="chips">${o.map(([v,t])=>`<button class="chip" data-ab="${side}.${k}" data-v="${v}" ${k==='t'&&c.g==='N42'&&String(v)!=='2'?'disabled title="Your N42s are 8 × 2 mm"':''} aria-pressed="${String(c[k]??'none')===String(v)}">${t}</button>`).join('')}</div></div>`).join('')}</div>`;}
+function abSide(side,label){const c=ab[side];return `<div class="row" style="display:grid;gap:8px"><span class="label">${label} · corner magnets ×4</span>${AOPT.map(([k,l,o])=>`<div style="display:grid;gap:4px"><span class="muted" style="font-size:.78rem">${l}</span><div class="chips">${o.map(([v,t])=>`<button class="chip" data-ab="${side}.${k}" data-v="${v}" ${k==='t'&&c.g==='N42'&&String(v)!=='2'?'disabled title="Your N42s are 8 × 2 mm"':''} aria-pressed="${(c.x&&(k==='g'||k==='t'))?false:String(c[k]??'none')===String(v)}">${t}</button>`).join('')}</div></div>`).join('')}${myMagChips(`data-abx="${side}"`,c.x,m=>m.d===8&&['N52','N45','N42'].includes(m.g))}</div>`;}
 function abSteps(m){
   const sp=[m.c8,m.c6].some(c=>c.hm==='spacer'),s=['Work over a metal tray, with a dish for small parts.'];
   if(sp)s.push('Cut the plastic halfmoon spacers off the sprue (not the separate pads), then file away any excess so they sit flat.');
   s.push('Lift the corner magnets out of each cassette with a metal tool, such as an Allen key, or a magnet.');
-  const side=(n,c)=>`${n}: fit ${c.g} 8 × ${c.t} mm magnets in all four corners${c.metal?`, each on a ${c.metal} mm metal spacer at the bottom of the pocket`:''}${c.pvc?', each on a 0.5 mm PVC washer dropped in first, so it sits between the magnet and the other card':''}${c.hm==='spacer'?', with a plastic halfmoon spacer':c.hm==='pad'?', with a halfmoon pad between it and the other card':c.hm==='padback'?', with a halfmoon pad behind it':''}.`;
+  const side=(n,c)=>`${n}: fit ${slotN(c,8)} magnets in all four corners${c.metal?`, each on a ${c.metal} mm metal spacer at the bottom of the pocket`:''}${c.pvc?', each on a 0.5 mm PVC washer dropped in first, so it sits between the magnet and the other card':''}${c.hm==='spacer'?', with a plastic halfmoon spacer':c.hm==='pad'?', with a halfmoon pad between it and the other card':c.hm==='padback'?', with a halfmoon pad behind it':''}.`;
   s.push(side('8 side (steel card)',m.c8));s.push(side('6 side (Teflon card)',m.c6));
   s.push('Leave the middle magnets on both sides as they are.');
   s.push(ab.mid==='spacer'?'6 side only: swap the long halfmoon pad by the middle magnets for the long halfmoon, for more crunch.':'Keep the long halfmoon pad by the 6 side middle magnets.');
   s.push(FOAM[ab.foam].step);
   s.push('Reassemble and try a few slow tricks before speeding up.');return stepsBox(s);}
-function abParts(m){const c={};const add=(k,q)=>c[k]=(c[k]||0)+q;[m.c8,m.c6].forEach(x=>{const k=`${x.g} 8 × ${x.t} mm`;add(`${k} magnet${OWN[k]?' (yours)':''}`,4);if(x.metal)add(`${x.metal} mm metal spacer`,4);if(x.pvc)add('PVC washer, 5 × 0.5 mm',4);if(x.hm==='spacer')add('Halfmoon spacer',4);if(x.hm==='pad'||x.hm==='padback')add('Halfmoon pad',4);});
+function abParts(m){const c={};const add=(k,q)=>c[k]=(c[k]||0)+q;[m.c8,m.c6].forEach(x=>{const k=slotN(x,8);add(`${k} magnet${x.x?` (from ${MYM[x.x].from})`:OWN[k]?' (yours)':''}`,4);if(x.metal)add(`${x.metal} mm metal spacer`,4);if(x.pvc)add('PVC washer, 5 × 0.5 mm',4);if(x.hm==='spacer')add('Halfmoon spacer',4);if(x.hm==='pad'||x.hm==='padback')add('Halfmoon pad',4);});
   if(ab.mid==='spacer')add('Long halfmoon',2);if(ab.foam!=='none')add('Foam pad',ab.foam==='both'?2:1);return partList(c);}
 function renderABuild(){
   $('#abctl').innerHTML=`<div class="head"><span class="src ours" style="justify-self:start">Your build</span><h2>Build your own</h2><p class="muted">Pick the corner magnets for each side. Hold, the drawing and the simulator update as you go. Strength is an estimate, so test by hand.</p></div>
    ${magInfo()}
    <div class="row" style="display:grid;gap:5px"><span class="label">Start from</span><div class="chips">${ASET.filter(x=>!x.nobuild).map(x=>`<button class="chip" data-abfrom="${x.id}">${esc(x.n)}</button>`).join('')}</div></div>
-   ${abSide('c8','8 side · steel card')}${abSide('c6','6 side · Teflon card')}
+   ${abSide('c8','8 side · steel card')}${abSide('c6','6 side · Teflon card')}${myFitNote()}
    ${aXtra({mid:ab.mid,foam:ab.foam},'ab')}`;
   const C=$('#abctl');
-  C.querySelectorAll('[data-ab]').forEach(b=>b.addEventListener('click',()=>{const [sd,k]=b.dataset.ab.split('.'),v=b.dataset.v;ab[sd][k]=k==='g'||k==='hm'?(v==='none'?null:v):+v;if(ab[sd].g==='N42')ab[sd].t=2;ab.from=null;renderABuild();}));
+  C.querySelectorAll('[data-ab]').forEach(b=>b.addEventListener('click',()=>{const [sd,k]=b.dataset.ab.split('.'),v=b.dataset.v;ab[sd][k]=k==='g'||k==='hm'?(v==='none'?null:v):+v;if(k==='g'||k==='t'){if(ab[sd].x){ab[sd].x=null;if(![2,2.5].includes(ab[sd].t))ab[sd].t=2;if(!['N52','N45','N42'].includes(ab[sd].g))ab[sd].g='N52';}}if(ab[sd].g==='N42')ab[sd].t=2;ab.from=null;renderABuild();}));
+  C.querySelectorAll('[data-abx]').forEach(b=>b.addEventListener('click',()=>{const sd=b.dataset.abx,M=MYM[b.dataset.v];Object.assign(ab[sd],{x:M.id,g:M.g,t:M.t});ab.from=null;renderABuild();}));
   C.querySelectorAll('[data-abfrom]').forEach(b=>b.addEventListener('click',()=>{const x=ASET.find(q=>q.id===b.dataset.abfrom);Object.assign(ab,JSON.parse(JSON.stringify({c8:x.c8,c6:x.c6})));ab.from=x.n;renderABuild();}));
   C.querySelectorAll('[data-abmid]').forEach(b=>b.addEventListener('click',()=>{ab.mid=b.dataset.abmid;renderABuild();}));
   C.querySelectorAll('[data-abfoam]').forEach(b=>b.addEventListener('click',()=>{ab.foam=b.dataset.abfoam;renderABuild();}));
   const m={id:'build',src:'mix',n:'Your build',c8:ab.c8,c6:ab.c6},mods={mid:ab.mid,foam:ab.foam},rel=aRelM(m,mods),hold=aHold(m,mods),cr=Math.min(5,aCrunch(m,mods)),flow=FOAM[ab.foam].flow;
   const REF={c8:AC8_STOCK,c6:{g:'N52',t:2.5,metal:0,hm:null}},eff=[];['c6','c8'].forEach(sd=>{const c=ab[sd],r=REF[sd],n=sd==='c6'?'6 side':'8 side';['g','t','metal','hm','pvc'].forEach(k=>{const cv=c[k]??'none',rv=r[k]??'none';if(String(cv)===String(rv))return;const t=AEFF[k][cv]||(k==='metal'?'No metal spacer: a little less pull.':k==='hm'?'No halfmoon piece: nothing softening the pull.':'');if(t)eff.push(`${n}: ${t}`);});});if(!eff.length)eff.push('Same corner magnets as out of the box.');
-  const W=[],need={},box={'N52 8 × 2.5 mm':4,'N52 8 × 2 mm':4,...OWN};[ab.c8,ab.c6].forEach(c=>{const k=`${c.g} 8 × ${c.t} mm`;need[k]=(need[k]||0)+4;});Object.entries(need).forEach(([k,q])=>{const extra=q-(box[k]||0);if(extra>0)W.push(`You'll need to buy ${extra} × ${k} magnets${box[k]?`: you only have ${box[k]}`:''}.`);});if(rel<aRel(ASET.find(x=>x.id==='n45'))*.95)W.push('Weaker than N45 on halfmoon spacers: expect it to come apart with power or speed.');if(rel>1.05)W.push('Stronger than out of the box: firmer, but more effort to slide.');
-  const ref=ASET.find(x=>x.id!=='build'&&JSON.stringify([x.c8,x.c6].map(c=>[c.g,c.t,c.metal||0,c.hm||null]))===JSON.stringify([ab.c8,ab.c6].map(c=>[c.g,c.t,c.metal||0,c.hm||null])));
+  const W=[],need={},box={'N52 8 × 2.5 mm':4,'N52 8 × 2 mm':4,...OWN};[ab.c8,ab.c6].forEach(c=>{if(c.x){W.push(`${slotN(c,8)} from ${MYM[c.x].from}: check it fits the pocket in width and depth.`);return;}const k=`${c.g} 8 × ${c.t} mm`;need[k]=(need[k]||0)+4;});Object.entries(need).forEach(([k,q])=>{const extra=q-(box[k]||0);if(extra>0)W.push(`You'll need to buy ${extra} × ${k} magnets${box[k]?`: you only have ${box[k]}`:''}.`);});if(rel<aRel(ASET.find(x=>x.id==='n45'))*.95)W.push('Weaker than N45 on halfmoon spacers: expect it to come apart with power or speed.');if(rel>1.05)W.push('Stronger than out of the box: firmer, but more effort to slide.');
+  const ref=ASET.find(x=>x.id!=='build'&&JSON.stringify([x.c8,x.c6].map(c=>[c.g,c.t,c.metal||0,c.hm||null,c.x||null]))===JSON.stringify([ab.c8,ab.c6].map(c=>[c.g,c.t,c.metal||0,c.hm||null,c.x||null])));
   $('#about').innerHTML=`<div class="head"><span class="label">${ref?'Matches: '+esc(ref.n):ab.from?'Based on '+esc(ab.from)+', changed':'Your build'}</span>
      <div class="meter"><div><span class="label">Hold · ${Math.round(rel*100)}%</span>${bars(hold)}</div><div><span class="label">Crunch</span>${bars(cr)}</div><div><span class="label">Flow</span>${bars(flow)}</div></div>
      <p class="muted" style="font-size:.8rem">Hold is relative to out of the box (100%).</p>
@@ -1667,7 +1686,7 @@ const JSPEC={
 };
 const jMom=(g,d,t)=>JBR[g]*d*d*t/128; // 1 = an N52 8 × 2 mm magnet
 const jSz=m=>`${m.d} × ${m.t} mm`;
-function jSpec(c){const sp=JSPEC[c.size];return {sp,aC:{...sp.aC,g:c.aC},bC:{...sp.bC,g:c.bC},mid:sp.mid};}
+function jSpec(c){const sp=JSPEC[c.size],r=(v,b)=>MYM[v]?{...MYM[v]}:{...b,g:v};return {sp,aC:r(c.aC,sp.aC),bC:r(c.bC,sp.bC),mid:c.mX&&MYM[c.mX]?{...MYM[c.mX]}:sp.mid};}
 function jMags(c){
   const {sp,aC,bC,mid}=jSpec(c),{cx,cy,by}=sp.pos,A=[],B=[];
   const pw=(P,part)=>P&&(P===part||P==='both')?.6:1;
@@ -1686,8 +1705,8 @@ function jLayout(c){
   YS.forEach(y=>XS.forEach(x=>g.push({x,y,d:-E(x,y)})));const mx=Math.max(...g.map(h=>h.d));g.forEach(h=>h.d/=mx);
   return {XS,YS,HOLDS:g,E0:-E(0,0)};
 }
-const jStock=size=>({size,aC:JSPEC[size].aC.g,bC:JSPEC[size].bC.g,aM:1,bM:1,aP:'none',bP:'none'});
-const jSame=(a,b)=>['size','aC','bC','aM','bM','aP','bP'].every(k=>String(a[k])===String(b[k]));
+const jStock=size=>({size,aC:JSPEC[size].aC.g,bC:JSPEC[size].bC.g,aM:1,bM:1,aP:'none',bP:'none',mX:''});
+const jSame=(a,b)=>['size','aC','bC','aM','bM','aP','bP','mX'].every(k=>String(a[k]||'')===String(b[k]||''));
 const jRel=c=>jLayout(c).E0/jLayout(jStock(c.size)).E0;
 const jHold=c=>Math.max(1,Math.min(5,Math.round(3+(jRel(c)-1)/.06)));
 let jsize='std',jcur='stock';
@@ -1733,6 +1752,7 @@ function jNotes(c){
   if(!c.aM)N.push('Panel A middle empty: fewer stops in the middle, so longer, smoother runs between the corner holds.');
   if(!c.bM)N.push('Panel B middle empty: fewer stops in the middle, so longer, smoother runs between the corner holds.');
   ['N52','N45'].forEach(g=>{if(n(g)>1)W.push(`You'll need 8 ${g} ${jSz(aC)} magnets. The slider only comes with 4, so buy spares of the same size and grade.`);});
+  const sk=jStock(c.size),spc=JSPEC[c.size];[['Panel A corners','aC',spc.aC],['Panel B corners','bC',spc.bC],['Middle magnets','mX',spc.mid]].forEach(([n,k,b])=>{const M=MYM[c[k]];if(!M)return;const p=Math.round((magMom(M)/magMom({...b,g:k==='mX'?b.g:sk[k]})-1)*100);N.push(`${n}: ${magN(M)} from ${M.from}. About ${Math.abs(p)}% ${p<0?'less':'more'} pull than stock${M.d!==b.d||M.t!==b.t?`. The pocket is made for ${jSz(b)}, so check it fits in width and depth`:''}.`);});
   if(!N.length)N.push('This is the stock layout.');
   return {N,W,r};
 }
@@ -1744,6 +1764,7 @@ function jSteps(c){
   if(swapped)s.push(`Fit ${aC.g} ${jSz(aC)} magnets in Panel A's four corners and ${bC.g} ${jSz(bC)} magnets in Panel B's. A magnet moved to the other panel goes in dot side down, because the panels face each other.`);
   else{if(c.aC!==st.aC)s.push(`Panel A: replace the four corner magnets with ${aC.g} ${jSz(aC)} magnets.`);if(c.bC!==st.bC)s.push(`Panel B: replace the four corner magnets with ${bC.g} ${jSz(bC)} magnets.`);}
   [['Panel A','aP'],['Panel B','bP']].forEach(([n,k])=>{const v=c[k];if(v&&v!=='none')s.push(`${n}: drop a 0.5 mm PVC washer into each ${v==='both'?'corner and middle':v==='corners'?'corner':'middle'} pocket before its magnet, so the washer sits between the magnet and the other panel.`);});
+  if(c.mX&&MYM[c.mX])s.push(`Middles: replace the ${JSPEC[c.size].mid.g} ${jSz(JSPEC[c.size].mid)} middle magnets${c.aM&&c.bM?' on both panels':c.aM?' on Panel A':c.bM?' on Panel B':''} with ${magN(MYM[c.mX])} magnets from ${MYM[c.mX].from}. Check they fit the pockets in width and depth first.`);
   if(!c.aM)s.push(`Take the two ${mid.g} ${jSz(mid)} magnets out of Panel A's middle and keep them safe.`);
   if(!c.bM)s.push(`Take the four ${mid.g} ${jSz(mid)} magnets out of Panel B's middle and keep them safe.`);
   s.push('Before closing it up, hold the panels face to face. They should pull together at every corner; if one spot pushes, flip that magnet.');
@@ -1769,14 +1790,15 @@ function renderJSheet(){const el=$('#jsheet');el.innerHTML=jSheet();jMount(el.qu
 function renderJBuild(){
   const sp=JSPEC[jsize],st=jStock(jsize),{aC,bC,mid}=jSpec(jb);
   const OPT=[];
-  if(!sp.swap)OPT.push(['bC',`Panel B corners · 4 × ${jSz(sp.bC)}`,[['N52','N52 · stock'],['N42','N42 · yours']]]);
+  if(!sp.swap){OPT.push(['aC',`Panel A corners · 4 × ${jSz(sp.aC)}`,[[st.aC,st.aC+' · stock']]]);OPT.push(['bC',`Panel B corners · 4 × ${jSz(sp.bC)}`,[['N52','N52 · stock'],['N42','N42 · yours']]]);}
   if(sp.swap){OPT.push(['aC',`Panel A corners · 4 × ${jSz(sp.aC)}`,[[st.aC,st.aC+' · stock'],[st.bC,st.bC]]]);OPT.push(['bC',`Panel B corners · 4 × ${jSz(sp.bC)}`,[[st.bC,st.bC+' · stock'],[st.aC,st.aC]]]);}
+  OPT.push(['mX',`Middle magnets · ${jSz(sp.mid)} pockets`,[['',sp.mid.g+' '+jSz(sp.mid)+' · stock']]]);
   OPT.push(['aM',`Panel A middle · 2 × ${mid.g} ${jSz(mid)}`,[[1,'In · stock'],[0,'Leave empty']]]);
   OPT.push(['bM',`Panel B middle · 4 × ${mid.g} ${jSz(mid)}`,[[1,'In · stock'],[0,'Leave empty']]]);
   const PO=[['none','None · stock'],['corners','Corners'],['middles','Middles'],['both','Both']];
   OPT.push(['aP','Panel A · PVC washers (5 × 0.5 mm)',PO]);OPT.push(['bP','Panel B · PVC washers (5 × 0.5 mm)',PO]);
   $('#jctl').innerHTML=`<div class="head"><span class="src ours" style="justify-self:start">Your build</span><h2>Build your own</h2><p class="muted">${sp.swap?'Swap magnets between the panels or leave the middles empty.':'Fit your N42s in Panel B\'s corners, or leave the middles empty.'} Hold, stops and the simulator update as you go. It's an estimate from the magnet layout, so test by hand.</p></div>${jSizeBar()}`+
-   OPT.map(([k,l,o])=>`<div class="row" style="display:grid;gap:5px"><span class="label">${l}</span><div class="chips">${o.map(([v,t])=>`<button class="chip" data-jk="${k}" data-v="${v}" aria-pressed="${String(jb[k])===String(v)}">${t}</button>`).join('')}</div></div>`).join('')+
+   OPT.map(([k,l,o])=>`<div class="row" style="display:grid;gap:5px"><span class="label">${l}</span><div class="chips">${o.map(([v,t])=>`<button class="chip" data-jk="${k}" data-v="${v}" aria-pressed="${String(jb[k]||'')===String(v)}">${t}</button>`).join('')}</div>${['aC','bC','mX'].includes(k)?myMagChips(`data-jk="${k}"`,jb[k],m=>{const b=k==='mX'?sp.mid:sp[k];return m.d===b.d&&m.t===b.t&&o.some(([v])=>v===m.g);}):''}</div>`).join('')+myFitNote()+
    `<p class="muted" style="font-size:.84rem">${sp.swap?'Your N42 8 × 2 mm magnets are 8 mm across, so they don\'t fit the Mini\'s 7 mm corner pockets.':'On the Standard, Panel A\'s corner magnets are 7 mm across and Panel B\'s are 8 mm, so the corners can\'t swap between panels. Your N42 8 × 2 mm magnets fit Panel B only.'}</p>`+
    `<div class="nav"><button class="btn ghost" id="jreset">Reset to stock</button></div>`;
   $('#jctl').querySelectorAll('[data-jsize]').forEach(b=>b.addEventListener('click',()=>jSetSize(b.dataset.jsize)));
@@ -1801,12 +1823,12 @@ function renderJBuild(){
    ========================================================= */
 const PFG={N52:1,N45:.93,N42:.91},PFT={2.5:1,2:.8},PFW={0:1,.1:.9,.2:.8,.3:.7,.5:.6};
 const PFSTOCK={c8:{g:'N52',t:2.5,w:0},c6:{g:'N52',t:2,w:0}};
-const pfStr=c=>PFG[c.g]*PFT[c.t]*PFW[c.w];
+const pfStr=c=>(c.x&&MYM[c.x]?magMom(MYM[c.x])/magMom({g:'N52',d:8,t:2.5}):PFG[c.g]*PFT[c.t])*PFW[c.w];
 const pfRel=m=>pfStr(m.c8)*pfStr(m.c6)/(pfStr(PFSTOCK.c8)*pfStr(PFSTOCK.c6));
 const pfHold=m=>Math.max(1,Math.min(5,Math.round(3+(pfRel(m)-1)/.1)));
 const pfWd=w=>w===.5?'a 0.5 mm PVC washer':w===.3?'0.1 + 0.2 mm washers':`a ${w} mm steel washer`;
-const pfDesc=c=>`${c.g} 8 × ${c.t} mm${c.w?`, on ${pfWd(c.w)}`:''}`;
-const pfSame=(a,b)=>['g','t','w'].every(k=>String(a[k])===String(b[k]));
+const pfDesc=c=>`${slotN(c,8)}${c.w?`, on ${pfWd(c.w)}`:''}`;
+const pfSame=(a,b)=>['g','t','w','x'].every(k=>String(a[k]||'')===String(b[k]||''));
 const pfb=JSON.parse(JSON.stringify(PFSTOCK));
 function pfDiagram(m){
   const st=`stroke="${INK}" stroke-width="1.1"`;
@@ -1823,17 +1845,18 @@ function pfDiagram(m){
   return s+'</svg>';
 }
 const PFLEG=`<div class="legend"><span><i style="background:#fff"></i>N52 magnet</span><span><i style="background:#dfe7ee"></i>N45 magnet</span><span><i style="background:#f1e3c8"></i>N42 magnet</span><span><i style="background:none;border:2px solid #7d828a"></i>Washer</span></div>`;
-function pfChanges(m){const L=[];[['8 side corners','c8'],['6 side corners','c6']].forEach(([n,k])=>{if(!pfSame(m[k],PFSTOCK[k]))L.push(`${n}: ${pfDesc(PFSTOCK[k])} → ${m[k].g===PFSTOCK[k].g&&m[k].t===PFSTOCK[k].t?'the same magnets':`${m[k].g} 8 × ${m[k].t} mm`}${m[k].w?`, on ${pfWd(m[k].w)}`:''}`);});
+function pfChanges(m){const L=[];[['8 side corners','c8'],['6 side corners','c6']].forEach(([n,k])=>{if(!pfSame(m[k],PFSTOCK[k]))L.push(`${n}: ${pfDesc(PFSTOCK[k])} → ${m[k].g===PFSTOCK[k].g&&m[k].t===PFSTOCK[k].t?'the same magnets':slotN(m[k],8)}${m[k].w?`, on ${pfWd(m[k].w)}`:''}`);});
   if(L.length)L.push('Centre positioning magnets: no change');return L;}
 function pfNeed(m){const c={},buy=[],have={'N52 8 × 2.5 mm magnet':4,'N52 8 × 2 mm magnet':4,'N42 8 × 2 mm magnet':20},need={};
-  [m.c8,m.c6].forEach(x=>{const k=`${x.g} 8 × ${x.t} mm magnet`;need[k]=(need[k]||0)+4;});
+  [m.c8,m.c6].forEach(x=>{if(x.x){const k=`${slotN(x,8)} magnet (from ${MYM[x.x].from})`;c[k]=(c[k]||0)+4;return;}const k=`${x.g} 8 × ${x.t} mm magnet`;need[k]=(need[k]||0)+4;});
   Object.entries(need).forEach(([k,q])=>{const extra=Math.max(0,q-(have[k]||0));const src=k.startsWith('N42')?'yours':'stock';c[extra?`${k} (${q-extra?q-extra+' '+src+', ':''}${extra} to buy)`:`${k} (${src})`]=q;if(extra)buy.push(`${extra} × ${k.replace(' magnet','')}`);});
   let w1=0,w2=0,wp=0;[m.c8,m.c6].forEach(x=>{if(x.w===.1)w1+=4;if(x.w===.2)w2+=4;if(x.w===.3){w1+=4;w2+=4;}if(x.w===.5)wp+=4;});if(wp)c['PVC washer, 5 × 0.5 mm']=wp;
   if(w1)c['0.1 mm washer']=w1;if(w2)c['0.2 mm washer']=w2;return {c,buy};}
 function pfNotes(m){const N=[],r=pfRel(m);
   [['8 side','c8'],['6 side','c6']].forEach(([n,k])=>{const a=m[k],b=PFSTOCK[k];
-    if(a.g!==b.g){const p=Math.round((PFG[a.g]/PFG[b.g]-1)*100);N.push(`${n}: ${a.g} instead of ${b.g}. About ${Math.abs(p)}% ${p<0?'less pull from that side: a softer, easier glide.':'more pull from that side: firmer holds.'}`);}
-    if(a.t!==b.t)N.push(`${n}: ${a.t} mm thick instead of ${b.t} mm. ${a.t===2.5?'Thicker, so a stronger pull and firmer, crunchier holds.':'Thinner, so a little less pull.'}`);
+    if(a.x){const p=Math.round((magMom(MYM[a.x])/magMom({...b,d:8})-1)*100);N.push(`${n}: ${slotN(a,8)} from ${MYM[a.x].from} instead of ${slotN(b,8)}. About ${Math.abs(p)}% ${p<0?'less pull from that side: a softer glide.':'more pull from that side: firmer holds.'} ${MYM[a.x].d!==8?`It's ${MYM[a.x].d} mm across, not 8 mm, so check it fits the pocket.`:''}`);}
+    else if(a.g!==b.g){const p=Math.round((PFG[a.g]/PFG[b.g]-1)*100);N.push(`${n}: ${a.g} instead of ${b.g}. About ${Math.abs(p)}% ${p<0?'less pull from that side: a softer, easier glide.':'more pull from that side: firmer holds.'}`);}
+    if(!a.x&&a.t!==b.t)N.push(`${n}: ${a.t} mm thick instead of ${b.t} mm. ${a.t===2.5?'Thicker, so a stronger pull and firmer, crunchier holds.':'Thinner, so a little less pull.'}`);
     if(a.w)N.push(`${n}: ${pfWd(a.w)} under each corner. If the magnets go in from the back, like the Aura, the washer sits between the magnet and the other piece, adding gap and softening the pull.`);});
   if(!N.length)N.push('Same as out of the box.');
   const W=[];[['8 side','c8'],['6 side','c6']].forEach(([n,k])=>{const a=m[k],b=PFSTOCK[k],up=(a.t-b.t)+a.w;if(up>0)W.push(`${n}: each corner magnet now sits ${Math.round(up*10)/10} mm higher than the pocket was made for. Check it still sits flush, or it will rub the other piece.`);if(up<0)W.push(`${n}: each corner magnet is ${Math.round(-up*10)/10} mm thinner than the pocket was made for, so it may sit loose. Check it doesn\'t rattle.`);});if(r<.75)W.push('Much softer than stock: expect it to come apart sooner with power or speed.');if(r>1.1)W.push('Firmer than stock: more effort to slide.');
@@ -1842,8 +1865,8 @@ function pfSteps(m){
   const ch=['c8','c6'].filter(k=>!pfSame(m[k],PFSTOCK[k]));
   if(!ch.length)return stepsBox(['This is how it arrives, so there is nothing to change. Use Build your own to try a change.']);
   const s=['Work over a metal tray, with a dish for small parts.','Lift out the corner magnets on the side you are changing with a metal tool, or a magnet. Note which way up each one was.'];
-  ch.forEach(k=>{const c=m[k],n=k==='c8'?'8 side (8-magnet piece)':'6 side (6-magnet piece)',same=c.g===PFSTOCK[k].g&&c.t===PFSTOCK[k].t;
-    s.push(`${n}: ${c.w?`put ${c.w===.3?'a 0.1 mm and a 0.2 mm washer':pfWd(c.w)} in the bottom of each corner pocket first, then `:''}fit ${same?'the same magnets back in all four corners, the same way up':`${c.g} 8 × ${c.t} mm magnets in all four corners`}.`);});
+  ch.forEach(k=>{const c=m[k],n=k==='c8'?'8 side (8-magnet piece)':'6 side (6-magnet piece)',same=!c.x&&c.g===PFSTOCK[k].g&&c.t===PFSTOCK[k].t;
+    s.push(`${n}: ${c.w?`put ${c.w===.3?'a 0.1 mm and a 0.2 mm washer':pfWd(c.w)} in the bottom of each corner pocket first, then `:''}fit ${same?'the same magnets back in all four corners, the same way up':`${slotN(c,8)} magnets in all four corners`}.`);});
   if(ch.some(k=>m[k].w))s.push('Washers soften the pull only if they end up between the magnet and the other piece, which is how it works when the magnets go in from the back, as on the Aura. Check how yours fits when it arrives.');
   s.push('Leave the centre positioning magnets as they are.');
   s.push('Check every corner magnet still sits flush, then hold the pieces together: every corner should pull. If one pushes, flip that magnet.');
@@ -1861,12 +1884,13 @@ function renderPfList(){$('#pfitems').innerHTML=`<div class="grp" style="margin-
    <p class="muted" style="font-size:.82rem;margin-top:10px">No tested setups yet. Use Build your own to change the corner magnets or add washers.</p>`;}
 function renderPfSheet(){const el=$('#pfsheet');el.innerHTML=pfSheet();el.querySelectorAll('[data-pfbuild]').forEach(b=>b.addEventListener('click',()=>{showTab('pf','build');renderPfBuild();window.scrollTo(0,0);}));}
 const PFOPT=[['g','Grade',[['N52','N52 · stronger'],['N45','N45 · softer'],['N42','N42 · yours, 8 × 2 mm']]],['t','Thickness',[[2,'8 × 2 mm'],[2.5,'8 × 2.5 mm · stronger']]],['w','Washers under each corner',[[0,'None'],[.1,'0.1 mm'],[.2,'0.2 mm'],[.3,'0.1 + 0.2 mm'],[.5,'0.5 mm PVC']]]];
-function pfSide(k,label){const c=pfb[k],st=PFSTOCK[k];return `<div class="row" style="display:grid;gap:8px"><span class="label">${label} · corner magnets ×4</span>${PFOPT.map(([o,l,opts])=>`<div style="display:grid;gap:4px"><span class="muted" style="font-size:.78rem">${l}</span><div class="chips">${opts.map(([v,t])=>`<button class="chip" data-pf="${k}.${o}" data-v="${v}" ${o==='t'&&c.g==='N42'&&String(v)!=='2'?'disabled title="Your N42s are 8 × 2 mm"':''} aria-pressed="${String(c[o])===String(v)}">${t}${String(st[o])===String(v)?' · stock':''}</button>`).join('')}</div></div>`).join('')}</div>`;}
+function pfSide(k,label){const c=pfb[k],st=PFSTOCK[k];return `<div class="row" style="display:grid;gap:8px"><span class="label">${label} · corner magnets ×4</span>${PFOPT.map(([o,l,opts])=>`<div style="display:grid;gap:4px"><span class="muted" style="font-size:.78rem">${l}</span><div class="chips">${opts.map(([v,t])=>`<button class="chip" data-pf="${k}.${o}" data-v="${v}" ${o==='t'&&c.g==='N42'&&String(v)!=='2'?'disabled title="Your N42s are 8 × 2 mm"':''} aria-pressed="${(c.x&&(o==='g'||o==='t'))?false:String(c[o])===String(v)}">${t}${String(st[o])===String(v)?' · stock':''}</button>`).join('')}</div></div>`).join('')}${myMagChips(`data-pfx="${k}"`,c.x,m=>m.d===8&&['N52','N45','N42'].includes(m.g)&&[2,2.5].includes(m.t))}</div>`;}
 function renderPfBuild(){
   $('#pfctl').innerHTML=`<div class="head"><span class="src ours" style="justify-self:start">Your build</span><h2>Build your own</h2><p class="muted">Change the corner magnets or add washers on either side. Hold and the steps update as you go. Strength is an estimate, so test by hand.</p></div>
-   ${pfSide('c8','8 side · 8-magnet piece')}${pfSide('c6','6 side · 6-magnet piece')}
+   ${myFitNote()}${pfSide('c8','8 side · 8-magnet piece')}${pfSide('c6','6 side · 6-magnet piece')}
    <div class="nav"><button class="btn ghost" id="pfreset">Reset to stock</button></div>`;
-  $('#pfctl').querySelectorAll('[data-pf]').forEach(b=>b.addEventListener('click',()=>{const [k,o]=b.dataset.pf.split('.'),v=b.dataset.v;pfb[k][o]=o==='g'?v:+v;if(pfb[k].g==='N42')pfb[k].t=2;renderPfBuild();}));
+  $('#pfctl').querySelectorAll('[data-pf]').forEach(b=>b.addEventListener('click',()=>{const [k,o]=b.dataset.pf.split('.'),v=b.dataset.v;pfb[k][o]=o==='g'?v:+v;if(o==='g'||o==='t'){if(pfb[k].x){pfb[k].x=null;if(![2,2.5].includes(pfb[k].t))(pfb[k].t=[2,2.5][1]);if(!['N52','N45','N42'].includes(pfb[k].g))(pfb[k].g='N52');}}if(pfb[k].g==='N42')pfb[k].t=2;renderPfBuild();}));
+  $('#pfctl').querySelectorAll('[data-pfx]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.pfx,M=MYM[b.dataset.v];Object.assign(pfb[k],{x:M.id,g:M.g,t:M.t});renderPfBuild();}));
   $('#pfreset').addEventListener('click',()=>{Object.assign(pfb,JSON.parse(JSON.stringify(PFSTOCK)));renderPfBuild();});
   const m=JSON.parse(JSON.stringify(pfb)),{N,W,r}=pfNotes(m),{c,buy}=pfNeed(m),ch=pfChanges(m);
   $('#pfout').innerHTML=`<div class="head"><span class="label">${ch.length?'Your build':'Matches: out of the box'}</span>
@@ -1887,21 +1911,20 @@ function renderPfBuild(){
    Strength is an estimate: grade and thickness of each corner magnet, and washers that add gap.
    ========================================================= */
 const HFG={N52:1,N45:.93,N42:.91},HFT={3:1,2:.67},HFW={0:1,.1:.9,.2:.8,.3:.7,.5:.6};
-const HFSTOCK={c8:{g:'N45',t:3,w:0},c6:{g:'N45',t:3,w:0},mid8:'N25',mid6:'N25'};
+const HFSTOCK={c8:{g:'N45',t:3,w:0},c6:{g:'N45',t:3,w:0},mid8:'m25_5x3',mid6:'m25_5x3'};
 // middle 5 × 3 mm magnets: relative pull by grade (same scale as the JJ guide)
-const HFMID={N25:.71,N35:.83},HFMIDN={mid8:['8 side',4],mid6:['6 side',2]};
-const hfMidRel=(m,k)=>HFMID[m[k]||'N25']/HFMID[HFSTOCK[k]];
+const HFMIDN={mid8:['8 side',4],mid6:['6 side',2]};
+const hfMidRel=(m,k)=>magMom(MYM[m[k]||HFSTOCK[k]])/magMom(MYM[HFSTOCK[k]]);
 const hfMidAll=m=>(hfMidRel(m,'mid8')*4+hfMidRel(m,'mid6')*2)/6;
-const hfMidDesc=(m,k)=>`${m[k]||'N25'} 5 × 3 mm`;
-const HFSETS=[{id:'stock',n:'Out of the box',tg:"The maker's stock layout",m:HFSTOCK},
- {id:'mine',n:'My setup',tg:'N35 middles on the 8 side',m:{...JSON.parse(JSON.stringify(HFSTOCK)),mid8:'N35'},d:'Stock corners, with the four N25 5 × 3 mm middle magnets on the 8 side swapped for N35 5 × 3 mm from the JJ EDC spares.'}];
+const hfMidDesc=(m,k)=>magN(MYM[m[k]||HFSTOCK[k]]);
+const HFSETS=[{id:'stock',n:'Out of the box',tg:"The maker's stock layout",m:HFSTOCK}];
 let hfSel='stock';
-const hfStr=c=>HFG[c.g]*HFT[c.t]*HFW[c.w];
+const hfStr=c=>(c.x&&MYM[c.x]?magMom(MYM[c.x])/magMom({g:'N52',d:7,t:3}):HFG[c.g]*HFT[c.t])*HFW[c.w];
 const hfRel=m=>hfStr(m.c8)*hfStr(m.c6)/(hfStr(HFSTOCK.c8)*hfStr(HFSTOCK.c6));
 const hfHold=m=>Math.max(1,Math.min(5,Math.round(3+(hfRel(m)-1)/.1)));
 const hfWd=w=>w===.5?'a 0.5 mm PVC washer':w===.3?'0.1 + 0.2 mm washers':`a ${w} mm steel washer`;
-const hfDesc=c=>`${c.g} 7 × ${c.t} mm${c.w?`, on ${hfWd(c.w)}`:''}`;
-const hfSame=(a,b)=>['g','t','w'].every(k=>String(a[k])===String(b[k]));
+const hfDesc=c=>`${slotN(c,7)}${c.w?`, on ${hfWd(c.w)}`:''}`;
+const hfSame=(a,b)=>['g','t','w','x'].every(k=>String(a[k]||'')===String(b[k]||''));
 const hfb=JSON.parse(JSON.stringify(HFSTOCK));
 function hfDiagram(m){
   const st=`stroke="${INK}" stroke-width="1.1"`;
@@ -1913,37 +1936,38 @@ function hfDiagram(m){
   [[82,'#d7d9dd',m.c8,[[-28,-12],[28,-12],[-28,12],[28,12]]],[238,'#2c2e33',m.c6,[[-28,0],[28,0]]]].forEach(([cx,fill,c,mid])=>{
     s+=`<rect x="${cx-66}" y="22" width="132" height="168" rx="18" fill="${fill}" ${st}/>`;
     [[cx-38,48],[cx+38,48],[cx-38,164],[cx+38,164]].forEach(([x,y])=>s+=mag(x,y,c));
-    mid.forEach(([dx,dy])=>{const g=(cx===82?m.mid8:m.mid6)||'N25';s+=`<circle cx="${cx+dx}" cy="${106+dy}" r="9" fill="${g==='N35'?'#f6d9a8':'#fff'}" ${st}/><text x="${cx+dx}" y="${106+dy+2.2}" text-anchor="middle" font-size="5.6" font-weight="600" fill="${INK}" font-family="var(--mono)">${g}</text>`;});
+    mid.forEach(([dx,dy])=>{const M=MYM[(cx===82?m.mid8:m.mid6)||'m25_5x3'],g=M.g;s+=`<circle cx="${cx+dx}" cy="${106+dy}" r="${M.d>5?12:9}" fill="${M.id==='m25_5x3'?'#fff':'#f6d9a8'}" ${st}/><text x="${cx+dx}" y="${106+dy+2.2}" text-anchor="middle" font-size="5.6" font-weight="600" fill="${INK}" font-family="var(--mono)">${g}</text>`;});
   });
   return s+'</svg>';
 }
-const HFLEG=`<div class="legend"><span><i style="background:#fff"></i>N52 magnet</span><span><i style="background:#dfe7ee"></i>N45 magnet</span><span><i style="background:#f6d9a8"></i>N35 middle</span><span><i style="background:none;border:2px solid #7d828a"></i>Washer</span></div>`;
-function hfChanges(m){const L=[];[['8 side corners','c8'],['6 side corners','c6']].forEach(([n,k])=>{if(!hfSame(m[k],HFSTOCK[k]))L.push(`${n}: ${hfDesc(HFSTOCK[k])} → ${m[k].g===HFSTOCK[k].g&&m[k].t===HFSTOCK[k].t?'the same magnets':`${m[k].g} 7 × ${m[k].t} mm`}${m[k].w?`, on ${hfWd(m[k].w)}`:''}`);});
-  Object.entries(HFMIDN).forEach(([k,[n,q]])=>{if((m[k]||'N25')!==HFSTOCK[k])L.push(`${n} middles (×${q}): ${hfMidDesc(HFSTOCK,k)} → ${hfMidDesc(m,k)}`);});
-  if(L.length&&Object.keys(HFMIDN).every(k=>(m[k]||'N25')===HFSTOCK[k]))L.push('Middle magnets: no change');return L;}
+const HFLEG=`<div class="legend"><span><i style="background:#fff"></i>N52 magnet</span><span><i style="background:#dfe7ee"></i>N45 magnet</span><span><i style="background:#f6d9a8"></i>Changed middle</span><span><i style="background:none;border:2px solid #7d828a"></i>Washer</span></div>`;
+function hfChanges(m){const L=[];[['8 side corners','c8'],['6 side corners','c6']].forEach(([n,k])=>{if(!hfSame(m[k],HFSTOCK[k]))L.push(`${n}: ${hfDesc(HFSTOCK[k])} → ${m[k].g===HFSTOCK[k].g&&m[k].t===HFSTOCK[k].t?'the same magnets':slotN(m[k],7)}${m[k].w?`, on ${hfWd(m[k].w)}`:''}`);});
+  Object.entries(HFMIDN).forEach(([k,[n,q]])=>{if((m[k]||HFSTOCK[k])!==HFSTOCK[k])L.push(`${n} middles (×${q}): ${hfMidDesc(HFSTOCK,k)} → ${hfMidDesc(m,k)}`);});
+  if(L.length&&Object.keys(HFMIDN).every(k=>(m[k]||HFSTOCK[k])===HFSTOCK[k]))L.push('Middle magnets: no change');return L;}
 function hfNeed(m){const c={},buy=[],have={'N45 7 × 3 mm magnet':8},need={};
-  [m.c8,m.c6].forEach(x=>{const k=`${x.g} 7 × ${x.t} mm magnet`;need[k]=(need[k]||0)+4;});
+  [m.c8,m.c6].forEach(x=>{if(x.x){const k=`${slotN(x,7)} magnet (from ${MYM[x.x].from})`;c[k]=(c[k]||0)+4;return;}const k=`${x.g} 7 × ${x.t} mm magnet`;need[k]=(need[k]||0)+4;});
   Object.entries(need).forEach(([k,q])=>{const extra=Math.max(0,q-(have[k]||0));const src='stock';c[extra?`${k} (${q-extra?q-extra+' '+src+', ':''}${extra} to buy)`:`${k} (${src})`]=q;if(extra)buy.push(`${extra} × ${k.replace(' magnet','')}`);});
   let w1=0,w2=0,wp=0;[m.c8,m.c6].forEach(x=>{if(x.w===.1)w1+=4;if(x.w===.2)w2+=4;if(x.w===.3){w1+=4;w2+=4;}if(x.w===.5)wp+=4;});if(wp)c['PVC washer, 5 × 0.5 mm']=wp;
-  Object.entries(HFMIDN).forEach(([k,[n,q]])=>{const g=m[k]||'N25';if(g!==HFSTOCK[k]){const key=`${g} 5 × 3 mm magnet (${g==='N35'?'JJ EDC spares':'stock'})`;c[key]=(c[key]||0)+q;}});
+  Object.entries(HFMIDN).forEach(([k,[n,q]])=>{const g=m[k]||'N25';if(g!==HFSTOCK[k]){const key=`${magN(MYM[g])} magnet (from ${MYM[g].from})`;c[key]=(c[key]||0)+q;}});
   if(w1)c['0.1 mm washer']=w1;if(w2)c['0.2 mm washer']=w2;return {c,buy};}
 function hfNotes(m){const N=[],r=hfRel(m);
   [['8 side','c8'],['6 side','c6']].forEach(([n,k])=>{const a=m[k],b=HFSTOCK[k];
-    if(a.g!==b.g){const p=Math.round((HFG[a.g]/HFG[b.g]-1)*100);N.push(`${n}: ${a.g} instead of ${b.g}. About ${Math.abs(p)}% ${p<0?'less pull from that side: a softer, easier glide.':'more pull from that side: firmer holds.'}`);}
-    if(a.t!==b.t)N.push(`${n}: ${a.t} mm thick instead of ${b.t} mm. ${a.t>b.t?'Thicker, so a stronger pull and firmer, crunchier holds.':'Thinner, so less pull and a softer glide.'}`);
+    if(a.x){const p=Math.round((magMom(MYM[a.x])/magMom({...b,d:7})-1)*100);N.push(`${n}: ${slotN(a,7)} from ${MYM[a.x].from} instead of ${slotN(b,7)}. About ${Math.abs(p)}% ${p<0?'less pull from that side: a softer glide.':'more pull from that side: firmer holds.'} ${MYM[a.x].d!==7?`It's ${MYM[a.x].d} mm across, not 7 mm, so check it fits the pocket.`:''}`);}
+    else if(a.g!==b.g){const p=Math.round((HFG[a.g]/HFG[b.g]-1)*100);N.push(`${n}: ${a.g} instead of ${b.g}. About ${Math.abs(p)}% ${p<0?'less pull from that side: a softer, easier glide.':'more pull from that side: firmer holds.'}`);}
+    if(!a.x&&a.t!==b.t)N.push(`${n}: ${a.t} mm thick instead of ${b.t} mm. ${a.t>b.t?'Thicker, so a stronger pull and firmer, crunchier holds.':'Thinner, so less pull and a softer glide.'}`);
     if(a.w)N.push(`${n}: ${hfWd(a.w)} under each corner. If the magnets go in from the back, like the Aura, the washer sits between the magnet and the other piece, adding gap and softening the pull.`);});
-  Object.entries(HFMIDN).forEach(([k,[n]])=>{const g=m[k]||'N25';if(g!==HFSTOCK[k]){const p=Math.round((hfMidRel(m,k)-1)*100);N.push(`${n} middles: ${g} instead of ${HFSTOCK[k]}. About ${Math.abs(p)}% ${p>0?'more':'less'} pull from the middle magnets, so ${p>0?'firmer, more defined middle stops':'lighter middle stops'}. The corner hold doesn't change.`);}});
+  Object.entries(HFMIDN).forEach(([k,[n]])=>{const g=m[k]||'N25';if(g!==HFSTOCK[k]){const p=Math.round((hfMidRel(m,k)-1)*100);N.push(`${n} middles: ${magN(MYM[g])} instead of ${hfMidDesc(HFSTOCK,k)}. About ${Math.abs(p)}% ${p>0?'more':'less'} pull from the middle magnets, so ${p>0?'firmer, more defined middle stops':'lighter middle stops'}. This swap on its own doesn't change the corner hold.`);}});
   if(!N.length)N.push('Same as out of the box.');
   const W=[];[['8 side','c8'],['6 side','c6']].forEach(([n,k])=>{const a=m[k],b=HFSTOCK[k],up=(a.t-b.t)+a.w;if(up>0)W.push(`${n}: each corner magnet now sits ${Math.round(up*10)/10} mm higher than the pocket was made for. Check it still sits flush, or it will rub the other piece.`);if(up<0)W.push(`${n}: each corner magnet is ${Math.round(-up*10)/10} mm thinner than the pocket was made for, so it may sit loose. Check it doesn\'t rattle.`);});if(r<.75)W.push('Much softer than stock: expect it to come apart sooner with power or speed.');if(r>1.1)W.push('Firmer than stock: more effort to slide.');
   return {N,W,r};}
 function hfSteps(m){
-  const ch=['c8','c6'].filter(k=>!hfSame(m[k],HFSTOCK[k])),mc=Object.keys(HFMIDN).filter(k=>(m[k]||'N25')!==HFSTOCK[k]);
+  const ch=['c8','c6'].filter(k=>!hfSame(m[k],HFSTOCK[k])),mc=Object.keys(HFMIDN).filter(k=>(m[k]||HFSTOCK[k])!==HFSTOCK[k]);
   if(!ch.length&&!mc.length)return stepsBox(['This is how it arrives, so there is nothing to change. Use Build your own to try a change.']);
   const s=['Work over a metal tray, with a dish for small parts.',`Lift out the ${ch.length&&mc.length?'corner and middle':ch.length?'corner':'middle'} magnets you are changing with a metal tool, or a magnet. Note which way up each one was.`];
-  ch.forEach(k=>{const c=m[k],n=k==='c8'?'8 side (steel)':'6 side (Teflon)',same=c.g===HFSTOCK[k].g&&c.t===HFSTOCK[k].t;
-    s.push(`${n}: ${c.w?`put ${c.w===.3?'a 0.1 mm and a 0.2 mm washer':hfWd(c.w)} in the bottom of each corner pocket first, then `:''}fit ${same?'the same magnets back in all four corners, the same way up':`${c.g} 7 × ${c.t} mm magnets in all four corners`}.`);});
+  ch.forEach(k=>{const c=m[k],n=k==='c8'?'8 side (steel)':'6 side (Teflon)',same=!c.x&&c.g===HFSTOCK[k].g&&c.t===HFSTOCK[k].t;
+    s.push(`${n}: ${c.w?`put ${c.w===.3?'a 0.1 mm and a 0.2 mm washer':hfWd(c.w)} in the bottom of each corner pocket first, then `:''}fit ${same?'the same magnets back in all four corners, the same way up':`${slotN(c,7)} magnets in all four corners`}.`);});
   if(ch.some(k=>m[k].w))s.push('Washers soften the pull only if they end up between the magnet and the other piece, which is how it works when the magnets go in from the back, as on the Aura. Check which way your pockets open.');
-  mc.forEach(k=>{const [n,q]=HFMIDN[k];s.push(`${n}${k==='mid8'?' (steel)':' (Teflon)'}: fit ${q} × ${hfMidDesc(m,k)} magnets in the middle pockets in place of the ${HFSTOCK[k]}s, each the same way up as the one it replaces.`);});
+  mc.forEach(k=>{const [n,q]=HFMIDN[k];s.push(`${n}${k==='mid8'?' (steel)':' (Teflon)'}: fit ${q} × ${hfMidDesc(m,k)} magnets in the middle pockets in place of the ${hfMidDesc(HFSTOCK,k)}s, each the same way up as the one it replaces${MYM[m[k]].d!==5?`. It's ${MYM[m[k]].d} mm across, not 5 mm, so check it fits the pocket first`:''}.`);});
   if(!mc.length)s.push('Leave the middle magnets as they are.');
   if(!ch.length)s.push('Leave the corner magnets as they are.');
   s.push(`Check every magnet you moved still sits flush, then hold the pieces together: every ${mc.length?'magnet':'corner'} should pull. If one pushes, flip that magnet.`);
@@ -1952,8 +1976,8 @@ function hfSteps(m){
 const hfMeters=m=>{const r=hfRel(m),mr=hfMidAll(m);return `<div class="meter"><div><span class="label">Hold · ${Math.round(r*100)}%</span>${bars(hfHold(m))}</div><div><span class="label">Middle stops · ${Math.round(mr*100)}%</span>${bars(Math.max(1,Math.min(5,Math.round(3+(mr-1)/.08))))}</div><div></div></div>`;};
 const hfIO=m=>[`8 side (steel) corners: ${hfDesc(m.c8)}`,`6 side (Teflon) corners: ${hfDesc(m.c6)}`,`8 side middles: 4 × ${hfMidDesc(m,'mid8')}`,`6 side middles: 2 × ${hfMidDesc(m,'mid6')}`];
 function hfSheet(set){const m=set.m,stock=set.id==='stock';
-  return `<div class="head"><div class="row"><span class="label">YY EDC Heart Feather · 8 × 6</span></div><h2>${set.n}</h2>
-     <p>${stock?'Both pieces have N45 7 × 3 mm corner magnets and N25 5 × 3 mm magnets in the middle: four on the 8 side, two on the 6 side. The 6 side is Teflon with its magnet board on the inner side; the 8 side is steel with its magnet plate on the outer side.':set.d}</p></div>
+  return `<div class="head"><div class="row"><span class="label">YY EDC Heart Feather / Flutter · 8 × 6</span></div><h2>${set.n}</h2>
+     <p>${stock?'Both pieces have N45 7 × 3 mm corner magnets and N25 5 × 3 mm magnets in the middle: four on the 8 side, two on the 6 side. The Heart Flutter uses the same magnet layout, so everything here applies to both. The 6 side is Teflon with its magnet board on the inner side; the 8 side is steel with its magnet plate on the outer side.':set.d}</p></div>
    ${hfMeters(m)}
    <p class="muted" style="font-size:.8rem">Relative to out of the box (100%). Hold is the corners; middle stops are the middle magnets. Both are estimates.</p>
    ${stock?'':`<div class="changed"><b>Changed from out of the box</b><ul style="margin:4px 0 0;padding-left:18px">${hfChanges(m).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><ul class="feelbox">${hfNotes(m).N.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
@@ -1965,17 +1989,18 @@ function renderHfList(){$('#hfitems').innerHTML=`<div class="grp" style="margin-
   $('#hfitems').querySelectorAll('[data-hfset]').forEach(b=>b.addEventListener('click',()=>{hfSel=b.dataset.hfset;renderHfList();renderHfSheet();}));}
 function renderHfSheet(){const el=$('#hfsheet'),set=HFSETS.find(x=>x.id===hfSel)||HFSETS[0];el.innerHTML=hfSheet(set);el.querySelectorAll('[data-hfbuild]').forEach(b=>b.addEventListener('click',()=>{Object.assign(hfb,JSON.parse(JSON.stringify(set.m)));showTab('hf','build');renderHfBuild();window.scrollTo(0,0);}));}
 const HFOPT=[['g','Grade',[['N52','N52 · stronger'],['N45','N45 · softer']]],['t','Thickness',[[2,'7 × 2 mm · softer'],[3,'7 × 3 mm']]],['w','Washers under each corner',[[0,'None'],[.1,'0.1 mm'],[.2,'0.2 mm'],[.3,'0.1 + 0.2 mm'],[.5,'0.5 mm PVC']]]];
-function hfSide(k,label){const c=hfb[k],st=HFSTOCK[k];return `<div class="row" style="display:grid;gap:8px"><span class="label">${label} · corner magnets ×4</span>${HFOPT.map(([o,l,opts])=>`<div style="display:grid;gap:4px"><span class="muted" style="font-size:.78rem">${l}</span><div class="chips">${opts.map(([v,t])=>`<button class="chip" data-hf="${k}.${o}" data-v="${v}" ${o==='t'&&c.g==='N42'&&String(v)!=='2'?'disabled title="Your N42s are 8 × 2 mm"':''} aria-pressed="${String(c[o])===String(v)}">${t}${String(st[o])===String(v)?' · stock':''}</button>`).join('')}</div></div>`).join('')}</div>`;}
+function hfSide(k,label){const c=hfb[k],st=HFSTOCK[k];return `<div class="row" style="display:grid;gap:8px"><span class="label">${label} · corner magnets ×4</span>${HFOPT.map(([o,l,opts])=>`<div style="display:grid;gap:4px"><span class="muted" style="font-size:.78rem">${l}</span><div class="chips">${opts.map(([v,t])=>`<button class="chip" data-hf="${k}.${o}" data-v="${v}" ${o==='t'&&c.g==='N42'&&String(v)!=='2'?'disabled title="Your N42s are 8 × 2 mm"':''} aria-pressed="${(c.x&&(o==='g'||o==='t'))?false:String(c[o])===String(v)}">${t}${String(st[o])===String(v)?' · stock':''}</button>`).join('')}</div></div>`).join('')}${myMagChips(`data-hfx="${k}"`,c.x,m=>m.d===7&&['N52','N45'].includes(m.g)&&[2,3].includes(m.t))}</div>`;}
 function renderHfBuild(){
   $('#hfctl').innerHTML=`<div class="head"><span class="src ours" style="justify-self:start">Your build</span><h2>Build your own</h2><p class="muted">Change the corner or middle magnets, or add washers. Hold and the steps update as you go. Strength is an estimate, so test by hand.</p></div>
-   ${hfSide('c8','8 side · steel')}${hfSide('c6','6 side · Teflon')}
-   <div class="row" style="display:grid;gap:8px"><span class="label">Middle magnets · 5 × 3 mm</span>${Object.entries(HFMIDN).map(([k,[n,q]])=>`<div style="display:grid;gap:4px"><span class="muted" style="font-size:.78rem">${n} ×${q}</span><div class="chips">${[['N25','N25'],['N35','N35 · stronger, JJ EDC spares']].map(([v,t])=>`<button class="chip" data-hfm="${k}" data-v="${v}" aria-pressed="${(hfb[k]||'N25')===v}">${t}${HFSTOCK[k]===v?' · stock':''}</button>`).join('')}</div></div>`).join('')}</div>
+   ${myFitNote()}${hfSide('c8','8 side · steel')}${hfSide('c6','6 side · Teflon')}
+   <div class="row" style="display:grid;gap:8px"><span class="label">Middle magnets · 5 × 3 mm</span>${Object.entries(HFMIDN).map(([k,[n,q]])=>`<div style="display:grid;gap:4px"><span class="muted" style="font-size:.78rem">${n} ×${q}</span><div class="chips">${MYMAGS.map(M=>`<button class="chip" data-hfm="${k}" data-v="${M.id}" aria-pressed="${(hfb[k]||HFSTOCK[k])===M.id}">${magN(M)}${HFSTOCK[k]===M.id?' · stock':' · '+M.from}</button>`).join('')}</div></div>`).join('')}</div>
    <div class="nav"><button class="btn ghost" id="hfreset">Reset to stock</button></div>`;
-  $('#hfctl').querySelectorAll('[data-hf]').forEach(b=>b.addEventListener('click',()=>{const [k,o]=b.dataset.hf.split('.'),v=b.dataset.v;hfb[k][o]=o==='g'?v:+v;if(hfb[k].g==='N42')hfb[k].t=2;renderHfBuild();}));
+  $('#hfctl').querySelectorAll('[data-hf]').forEach(b=>b.addEventListener('click',()=>{const [k,o]=b.dataset.hf.split('.'),v=b.dataset.v;hfb[k][o]=o==='g'?v:+v;if(o==='g'||o==='t'){if(hfb[k].x){hfb[k].x=null;if(![2,3].includes(hfb[k].t))(hfb[k].t=[2,3][1]);if(!['N52','N45'].includes(hfb[k].g))(hfb[k].g='N52');}}if(hfb[k].g==='N42')hfb[k].t=2;renderHfBuild();}));
   $('#hfctl').querySelectorAll('[data-hfm]').forEach(b=>b.addEventListener('click',()=>{hfb[b.dataset.hfm]=b.dataset.v;renderHfBuild();}));
+  $('#hfctl').querySelectorAll('[data-hfx]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.hfx,M=MYM[b.dataset.v];Object.assign(hfb[k],{x:M.id,g:M.g,t:M.t});renderHfBuild();}));
   $('#hfreset').addEventListener('click',()=>{Object.assign(hfb,JSON.parse(JSON.stringify(HFSTOCK)));renderHfBuild();});
   const m=JSON.parse(JSON.stringify(hfb)),{N,W,r}=hfNotes(m),{c,buy}=hfNeed(m),ch=hfChanges(m);
-  $('#hfout').innerHTML=`<div class="head"><span class="label">${(()=>{const hit=HFSETS.find(x=>['c8','c6'].every(k=>hfSame(m[k],x.m[k]))&&Object.keys(HFMIDN).every(k=>(m[k]||'N25')===x.m[k]));return hit?'Matches: '+hit.n.toLowerCase():'Your build';})()}</span>
+  $('#hfout').innerHTML=`<div class="head"><span class="label">${(()=>{const hit=HFSETS.find(x=>['c8','c6'].every(k=>hfSame(m[k],x.m[k]))&&Object.keys(HFMIDN).every(k=>(m[k]||HFSTOCK[k])===x.m[k]));return hit?'Matches: '+hit.n.toLowerCase():'Your build';})()}</span>
      ${hfMeters(m)}
      <p class="muted" style="font-size:.8rem">Relative to out of the box (100%). Hold is the corners; middle stops are the middle magnets.</p>
      ${ch.length?`<div class="changed"><b>Changed from out of the box</b><ul style="margin:4px 0 0;padding-left:18px">${ch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
@@ -2230,7 +2255,7 @@ const GUIDES=[
  {id:'aura',n:'Aura Sand Slim Pro',by:'Peacock',kind:'fancy play',type:'Floating · fancy play 8 × 6',count:`${ASET.length} magnet setups`,blurb:'N52 and N45 corner magnet setups with halfmoon spacers or pads, long halfmoon and foam pad options, and what each one changes.',tabs:'aura'},
  {id:'jj',n:'Creation Mountain / Shuriken',by:'JJ EDC',kind:'infinite slider',type:'Infinite slider · 6 × 8',count:'Standard and Mini',blurb:'The 14-magnet layouts both sliders share, in Standard and Mini, a simulator of where Panel A holds, and a builder.',tabs:'jj'},
  {id:'pf',n:'Polar Front',by:'DR EDC',kind:'fancy play',type:'Floating · fancy play 8 × 6',count:'Stock + builder',blurb:'The out-of-the-box magnet layout and a builder for corner magnets and washers on either side.',tabs:'pf'},
- {id:'hf',n:'Heart Feather',by:'YY EDC',kind:'fancy play',type:'Floating · fancy play 8 × 6',count:'Stock + builder',blurb:'The out-of-the-box magnet layout and a builder for corner magnets and washers on either side.',tabs:'hf'},
+ {id:'hf',n:'Heart Feather / Flutter',by:'YY EDC',kind:'fancy play',type:'Floating · fancy play 8 × 6',count:'Stock + builder',blurb:'The out-of-the-box magnet layout and a builder for corner magnets and washers on either side.',tabs:'hf'},
  {id:'ego',n:'Suan QS Spinner',by:'E-Go',kind:'spinner',type:'Spinner · video guides',count:'2 video guides',blurb:'Removing the tuning fork, fitting 6 mm buckyballs, and the pin setup.',tabs:'ego'},
  {id:'blade',n:'Blade Spinner',by:'Freak Mech Studio',kind:'spinner',type:'Spinner · video guide',count:'Single and dual rod',blurb:'Taking it apart, fitting the beads, and building single-rod or dual-rod mode.',tabs:'blade'}
 ];
