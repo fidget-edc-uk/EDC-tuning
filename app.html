@@ -1289,7 +1289,8 @@ const MYMAGS=[
  {id:'m35_7x3',g:'N35',d:7,t:3,from:'Creation Mountain / Shuriken'},
  {id:'m35_5x3',g:'N35',d:5,t:3,from:'Creation Mountain / Shuriken, JJ EDC spares'},
  {id:'m25_5x3',g:'N25',d:5,t:3,from:'Heart Feather / Flutter'},
- {id:'m52_5x2',g:'N52',d:5,t:2,from:'Polar Front'}];
+ {id:'m52_5x2',g:'N52',d:5,t:2,from:'Polar Front'},
+ {id:'m52_7x3',g:'N52',d:7,t:3,from:'your spares (on order)'}];
 const MYM=Object.fromEntries(MYMAGS.map(m=>[m.id,m]));
 const MGR={N52:1,N45:.93,N42:.91,N35:.83,N25:.71};
 const magN=m=>`${m.g} ${m.d} × ${m.t} mm`;
@@ -1946,6 +1947,7 @@ function hfChanges(m){const L=[];[['8 side corners','c8'],['6 side corners','c6'
   if(L.length&&Object.keys(HFMIDN).every(k=>(m[k]||HFSTOCK[k])===HFSTOCK[k]))L.push('Middle magnets: no change');return L;}
 function hfNeed(m){const c={},buy=[],have={'N45 7 × 3 mm magnet':8},need={};
   [m.c8,m.c6].forEach(x=>{if(x.x){const k=`${slotN(x,7)} magnet (from ${MYM[x.x].from})`;c[k]=(c[k]||0)+4;return;}const k=`${x.g} 7 × ${x.t} mm magnet`;need[k]=(need[k]||0)+4;});
+  if(need['N52 7 × 3 mm magnet']){c['N52 7 × 3 mm magnet (your spares, on order)']=need['N52 7 × 3 mm magnet'];delete need['N52 7 × 3 mm magnet'];}
   Object.entries(need).forEach(([k,q])=>{const extra=Math.max(0,q-(have[k]||0));const src='stock';c[extra?`${k} (${q-extra?q-extra+' '+src+', ':''}${extra} to buy)`:`${k} (${src})`]=q;if(extra)buy.push(`${extra} × ${k.replace(' magnet','')}`);});
   let w1=0,w2=0,wp=0;[m.c8,m.c6].forEach(x=>{if(x.w===.1)w1+=4;if(x.w===.2)w2+=4;if(x.w===.3){w1+=4;w2+=4;}if(x.w===.5)wp+=4;});if(wp)c['PVC washer, 5 × 0.5 mm']=wp;
   Object.entries(HFMIDN).forEach(([k,[n,q]])=>{const g=m[k]||'N25';if(g!==HFSTOCK[k]){const key=`${magN(MYM[g])} magnet (from ${MYM[g].from})`;c[key]=(c[key]||0)+q;}});
@@ -1988,7 +1990,7 @@ function hfSheet(set){const m=set.m,stock=set.id==='stock';
 function renderHfList(){$('#hfitems').innerHTML=`<div class="grp" style="margin-top:8px"><span class="label">Magnet setups · ${HFSETS.length}</span>${HFSETS.map(x=>`<button class="item" data-hfset="${x.id}" aria-pressed="${x.id===hfSel}"><span class="nm">${x.n}</span><span class="tg">${x.tg}</span></button>`).join('')}</div>`;
   $('#hfitems').querySelectorAll('[data-hfset]').forEach(b=>b.addEventListener('click',()=>{hfSel=b.dataset.hfset;renderHfList();renderHfSheet();}));}
 function renderHfSheet(){const el=$('#hfsheet'),set=HFSETS.find(x=>x.id===hfSel)||HFSETS[0];el.innerHTML=hfSheet(set);el.querySelectorAll('[data-hfbuild]').forEach(b=>b.addEventListener('click',()=>{Object.assign(hfb,JSON.parse(JSON.stringify(set.m)));showTab('hf','build');renderHfBuild();window.scrollTo(0,0);}));}
-const HFOPT=[['g','Grade',[['N52','N52 · stronger'],['N45','N45 · softer']]],['t','Thickness',[[2,'7 × 2 mm · softer'],[3,'7 × 3 mm']]],['w','Washers under each corner',[[0,'None'],[.1,'0.1 mm'],[.2,'0.2 mm'],[.3,'0.1 + 0.2 mm'],[.5,'0.5 mm PVC']]]];
+const HFOPT=[['g','Grade',[['N52','N52 · stronger, your 7 × 3 spares'],['N45','N45 · softer']]],['t','Thickness',[[2,'7 × 2 mm · softer'],[3,'7 × 3 mm']]],['w','Washers under each corner',[[0,'None'],[.1,'0.1 mm'],[.2,'0.2 mm'],[.3,'0.1 + 0.2 mm'],[.5,'0.5 mm PVC']]]];
 function hfSide(k,label){const c=hfb[k],st=HFSTOCK[k];return `<div class="row" style="display:grid;gap:8px"><span class="label">${label} · corner magnets ×4</span>${HFOPT.map(([o,l,opts])=>`<div style="display:grid;gap:4px"><span class="muted" style="font-size:.78rem">${l}</span><div class="chips">${opts.map(([v,t])=>`<button class="chip" data-hf="${k}.${o}" data-v="${v}" ${o==='t'&&c.g==='N42'&&String(v)!=='2'?'disabled title="Your N42s are 8 × 2 mm"':''} aria-pressed="${(c.x&&(o==='g'||o==='t'))?false:String(c[o])===String(v)}">${t}${String(st[o])===String(v)?' · stock':''}</button>`).join('')}</div></div>`).join('')}${myMagChips(`data-hfx="${k}"`,c.x,m=>m.d===7&&['N52','N45'].includes(m.g)&&[2,3].includes(m.t))}</div>`;}
 function renderHfBuild(){
   $('#hfctl').innerHTML=`<div class="head"><span class="src ours" style="justify-self:start">Your build</span><h2>Build your own</h2><p class="muted">Change the corner or middle magnets, or add washers. Hold and the steps update as you go. Strength is an estimate, so test by hand.</p></div>
