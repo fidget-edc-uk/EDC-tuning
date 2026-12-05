@@ -1290,7 +1290,7 @@ const MYMAGS=[
  {id:'m35_5x3',g:'N35',d:5,t:3,from:'Creation Mountain / Shuriken, JJ EDC spares'},
  {id:'m25_5x3',g:'N25',d:5,t:3,from:'Heart Feather / Flutter'},
  {id:'m52_5x2',g:'N52',d:5,t:2,from:'Polar Front'},
- {id:'m52_7x3',g:'N52',d:7,t:3,from:'your spares (on order)'}];
+ {id:'m52_7x3',g:'N52',d:7,t:3,from:'your spares'}];
 const MYM=Object.fromEntries(MYMAGS.map(m=>[m.id,m]));
 const MGR={N52:1,N45:.93,N42:.91,N35:.83,N25:.71};
 const magN=m=>`${m.g} ${m.d} × ${m.t} mm`;
@@ -1947,7 +1947,7 @@ function hfChanges(m){const L=[];[['8 side corners','c8'],['6 side corners','c6'
   if(L.length&&Object.keys(HFMIDN).every(k=>(m[k]||HFSTOCK[k])===HFSTOCK[k]))L.push('Middle magnets: no change');return L;}
 function hfNeed(m){const c={},buy=[],have={'N45 7 × 3 mm magnet':8},need={};
   [m.c8,m.c6].forEach(x=>{if(x.x){const k=`${slotN(x,7)} magnet (from ${MYM[x.x].from})`;c[k]=(c[k]||0)+4;return;}const k=`${x.g} 7 × ${x.t} mm magnet`;need[k]=(need[k]||0)+4;});
-  if(need['N52 7 × 3 mm magnet']){c['N52 7 × 3 mm magnet (your spares, on order)']=need['N52 7 × 3 mm magnet'];delete need['N52 7 × 3 mm magnet'];}
+  if(need['N52 7 × 3 mm magnet']){c['N52 7 × 3 mm magnet (your spares)']=need['N52 7 × 3 mm magnet'];delete need['N52 7 × 3 mm magnet'];}
   Object.entries(need).forEach(([k,q])=>{const extra=Math.max(0,q-(have[k]||0));const src='stock';c[extra?`${k} (${q-extra?q-extra+' '+src+', ':''}${extra} to buy)`:`${k} (${src})`]=q;if(extra)buy.push(`${extra} × ${k.replace(' magnet','')}`);});
   let w1=0,w2=0,wp=0;[m.c8,m.c6].forEach(x=>{if(x.w===.1)w1+=4;if(x.w===.2)w2+=4;if(x.w===.3){w1+=4;w2+=4;}if(x.w===.5)wp+=4;});if(wp)c['PVC washer, 5 × 0.5 mm']=wp;
   Object.entries(HFMIDN).forEach(([k,[n,q]])=>{const g=m[k]||'N25';if(g!==HFSTOCK[k]){const key=`${magN(MYM[g])} magnet (from ${MYM[g].from})`;c[key]=(c[key]||0)+q;}});
