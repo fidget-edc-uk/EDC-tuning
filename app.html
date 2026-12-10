@@ -1835,7 +1835,7 @@ function renderJBuild(){
    One engine. Each plate is set up in full in turn: corner magnets, corner washers, middle magnets, middle washers.
    Strength is an estimate from grade and size (same model as the JJ guide); washers add gap and soften the pull.
    ========================================================= */
-const WOPT=[['0','None'],['0.1','0.1 mm steel'],['0.2','0.2 mm steel'],['0.3','0.1 + 0.2 mm steel'],['p5','PVC 5 × 0.5 mm'],['p4','PVC 4 × 0.5 mm']];
+const WOPT=[['0','None'],['0.1','0.1 mm steel'],['0.2','0.2 mm steel'],['0.3','0.1 + 0.2 mm steel'],['p5','PVC 5 × 0.5 mm']];
 const WF={0:1,.1:.9,.2:.8,.3:.7,p5:.6,p4:.6};
 const wv=v=>isNaN(+v)?v:+v, wF=v=>WF[v||0]??1, wT=v=>v==='p5'||v==='p4'?.5:(+v||0);
 const wName=v=>v==='p5'?'a 5 × 0.5 mm PVC washer':v==='p4'?'a 4 × 0.5 mm PVC washer':v===.3?'a 0.1 mm and a 0.2 mm steel washer':`a ${v} mm steel washer`;
