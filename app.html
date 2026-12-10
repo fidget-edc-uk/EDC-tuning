@@ -1700,7 +1700,7 @@ const JSPEC={
 };
 const jMom=(g,d,t)=>JBR[g]*d*d*t/128; // 1 = an N52 8 × 2 mm magnet
 const jSz=m=>`${m.d} × ${m.t} mm`;
-function jSpec(c){const sp=JSPEC[c.size],r=(v,b)=>MYM[v]?{...MYM[v]}:{...b,g:v},rm=v=>v&&MYM[v]?{...MYM[v]}:sp.mid;return {sp,aC:r(c.aC,sp.aC),bC:r(c.bC,sp.bC),mid:sp.mid,midA:rm(c.aMX),midB:rm(c.bMX)};}
+function jSpec(c){const sp=JSPEC[c.size],r=(v,b,t)=>MYM[v]?{...MYM[v]}:{...b,g:v,t:t||b.t},rm=v=>v&&MYM[v]?{...MYM[v]}:sp.mid;return {sp,aC:r(c.aC,sp.aC,c.aCt),bC:r(c.bC,sp.bC,c.bCt),mid:sp.mid,midA:rm(c.aMX),midB:rm(c.bMX)};}
 function jMags(c){
   const {sp,aC,bC,midA,midB}=jSpec(c),{cx,cy,by}=sp.pos,A=[],B=[];
   [[-cx,-cy],[cx,-cy],[-cx,cy],[cx,cy]].forEach(([x,y])=>{A.push([x*JU,y*JU,jMom(aC.g,aC.d,aC.t)*wF(c.aCW)]);B.push([x*JU,y*JU,jMom(bC.g,bC.d,bC.t)*wF(c.bCW)]);});
@@ -1718,8 +1718,8 @@ function jLayout(c){
   YS.forEach(y=>XS.forEach(x=>g.push({x,y,d:-E(x,y)})));const mx=Math.max(...g.map(h=>h.d));g.forEach(h=>h.d/=mx);
   return {XS,YS,HOLDS:g,E0:-E(0,0)};
 }
-const jStock=size=>({size,aC:JSPEC[size].aC.g,bC:JSPEC[size].bC.g,aM:1,bM:1,aMX:'',bMX:'',aCW:0,aMW:0,bCW:0,bMW:0});
-const jSame=(a,b)=>['size','aC','bC','aM','bM','aMX','bMX','aCW','aMW','bCW','bMW'].every(k=>String(a[k]||'')===String(b[k]||''));
+const jStock=size=>({size,aC:JSPEC[size].aC.g,bC:JSPEC[size].bC.g,aM:1,bM:1,aCt:0,bCt:0,aMX:'',bMX:'',aCW:0,aMW:0,bCW:0,bMW:0});
+const jSame=(a,b)=>['size','aC','bC','aCt','bCt','aM','bM','aMX','bMX','aCW','aMW','bCW','bMW'].every(k=>String(a[k]||'')===String(b[k]||''));
 const jRel=c=>jLayout(c).E0/jLayout(jStock(c.size)).E0;
 const jHold=c=>Math.max(1,Math.min(5,Math.round(3+(jRel(c)-1)/.06)));
 let jsize='std',jcur='stock';
@@ -1761,11 +1761,13 @@ function jNotes(c){
   if(c.aC===st.bC&&c.bC===st.aC)N.push('Corners swapped between panels: the pull between two magnets depends on both of them together, so this feels almost the same as stock.');
   else if(c.aC==='N52'&&c.bC==='N52')N.push('N52 corners on both panels: firmer holds and a sharper snap, and a little more effort to slide.');
   else if(c.aC==='N45'&&c.bC==='N45')N.push('N45 corners on both panels: a softer, floatier glide that comes apart sooner with speed.');
-  if(c.size==='std'&&c.bC==='N42')N.push('Panel B corners: N42 instead of N52. About 9% less pull from that side: a softer, easier glide.');
+  const sp0=JSPEC[c.size],J=jSpec(c);[['Panel A corners','aC',sp0.aC,J.aC],['Panel B corners','bC',sp0.bC,J.bC]].forEach(([n,k,b,M])=>{if(MYM[c[k]])return;if(M.g===b.g&&M.t===b.t)return;const p=Math.round((jMom(M.g,M.d,M.t)/jMom(b.g,b.d,b.t)-1)*100);N.push(`${n}: ${M.g} ${jSz(M)} instead of ${b.g} ${jSz(b)}. About ${Math.abs(p)}% ${p<0?'less pull from that side: a softer, easier glide.':'more pull from that side: firmer holds.'}${M.t!==b.t?` ${M.t>b.t?'Thicker than the pocket was made for: check it sits flush.':'Thinner than the pocket was made for: check it doesn\'t rattle.'}`:''}`);});
   [['Panel A corners','aCW','those holds are softer'],['Panel A middle','aMW','the middle stops are lighter'],['Panel B corners','bCW','those holds are softer'],['Panel B middle','bMW','the middle stops are lighter']].forEach(([n,k,f])=>{const v=c[k];if(v)N.push(`${n}: ${wName(v)} under each magnet adds ${wT(v)} mm of gap, so ${f}.`);});
   if(!c.aM)N.push('Panel A middle empty: fewer stops in the middle, so longer, smoother runs between the corner holds.');
   if(!c.bM)N.push('Panel B middle empty: fewer stops in the middle, so longer, smoother runs between the corner holds.');
-  ['N52','N45'].forEach(g=>{if(n(g)>1)W.push(`You'll need 8 ${g} ${jSz(aC)} magnets. The slider only comes with 4, so buy spares of the same size and grade.`);});
+  {const have={},need={};[sp0.aC,sp0.bC].forEach(m=>{const k=`${m.g} ${jSz(m)}`;have[k]=(have[k]||0)+4;});have['N42 8 × 2 mm']=(have['N42 8 × 2 mm']||0)+20;have['N52 7 × 3 mm']=99;
+   [['aC',J.aC],['bC',J.bC]].forEach(([k,M])=>{if(MYM[c[k]])return;const nm=`${M.g} ${jSz(M)}`;need[nm]=(need[nm]||0)+4;});
+   Object.entries(need).forEach(([nm,q])=>{const x=q-(have[nm]||0);if(x>0){const inv=MYMAGS.find(m=>magN(m)===nm);W.push(inv?`You'll need ${x} more ${nm} magnets than this slider has: take them from your ${inv.from}, or buy them.`:`You'll need to buy ${x} × ${nm} magnets: the slider ${have[nm]?`only has ${have[nm]}`:'doesn\'t come with these'}.`);}});}
   const sk=jStock(c.size),spc=JSPEC[c.size];[['Panel A corners','aC',spc.aC],['Panel A middle magnets','aMX',spc.mid],['Panel B corners','bC',spc.bC],['Panel B middle magnets','bMX',spc.mid]].forEach(([n,k,b])=>{const M=MYM[c[k]];if(!M||(k.endsWith('MX')&&!c[k[0]+'M']))return;const p=Math.round((magMom(M)/magMom({...b,g:k.endsWith('MX')?b.g:sk[k]})-1)*100);N.push(`${n}: ${magN(M)} from ${M.from}. About ${Math.abs(p)}% ${p<0?'less':'more'} pull than stock${M.d!==b.d||M.t!==b.t?`. The pocket is made for ${jSz(b)}, so check it fits in width and depth`:''}.`);});
   if(!N.length)N.push('This is the stock layout.');
   return {N,W,r};
@@ -1776,7 +1778,7 @@ function jSteps(c){
   const s=['Lay the panels on the metal plate from the box, with a dish for small parts.','Before you lift a magnet, put a marker dot on its top face. A magnet that goes back upside down pushes instead of pulls.','Lift magnets out with the magnetic tip of the tool from the box.'];
   const swapped=c.aC===st.bC&&c.bC===st.aC&&c.aC!==c.bC;
   if(swapped)s.push(`Fit ${aC.g} ${jSz(aC)} magnets in Panel A's four corners and ${bC.g} ${jSz(bC)} magnets in Panel B's. A magnet moved to the other panel goes in dot side down, because the panels face each other.`);
-  else{if(c.aC!==st.aC)s.push(`Panel A: replace the four corner magnets with ${aC.g} ${jSz(aC)} magnets.`);if(c.bC!==st.bC)s.push(`Panel B: replace the four corner magnets with ${bC.g} ${jSz(bC)} magnets.`);}
+  else{if(c.aC!==st.aC||c.aCt)s.push(`Panel A: replace the four corner magnets with ${aC.g} ${jSz(aC)} magnets.`);if(c.bC!==st.bC||c.bCt)s.push(`Panel B: replace the four corner magnets with ${bC.g} ${jSz(bC)} magnets.`);}
   [['Panel A','a',2],['Panel B','b',4]].forEach(([n,p,q])=>{const cw=c[p+'CW'],mw=c[p+'MW'],mx=c[p+'MX'],M=p==='a'?midA:midB;
     if(cw)s.push(`${n} corners: drop ${wName(cw)} into each corner pocket before its magnet, so the washer sits between the magnet and the other panel.`);
     if(!c[p+'M']){s.push(`${n}: take the ${q===2?'two':'four'} ${mid.g} ${jSz(mid)} middle magnets out and keep them safe.`);return;}
@@ -1804,12 +1806,13 @@ function renderJSheet(){const el=$('#jsheet');el.innerHTML=jSheet();jMount(el.qu
   el.querySelectorAll('[data-jbuild]').forEach(b=>b.addEventListener('click',()=>{Object.assign(jb,jStock(jsize));showTab('jj','build');renderJBuild();window.scrollTo(0,0);}));}
 function renderJBuild(){
   const sp=JSPEC[jsize],st=jStock(jsize),{aC,bC,mid}=jSpec(jb);
-  const cornerOpts=k=>sp.swap?(k==='aC'?[[st.aC,st.aC+' · stock'],[st.bC,st.bC]]:[[st.bC,st.bC+' · stock'],[st.aC,st.aC]]):(k==='aC'?[[st.aC,st.aC+' · stock']]:[['N52','N52 · stock'],['N42','N42 · yours']]);
+  const cornerOpts=k=>{const d=sp[k].d;return (d===8?['N52','N45','N42']:['N52','N45','N35']).map(g=>[g,`${g}${g===st[k]?' · stock':''}${g==='N42'?' · yours, 8 × 2 mm':''}${g==='N52'&&d===7?' · your 7 × 3 spares':''}`]);};
+  const thickOpts=k=>{const b=sp[k];return (b.d===8?[2,2.5]:[2,3]).map(t=>[t===b.t?0:t,`${b.d} × ${t} mm${t===b.t?' · stock':''}`]);};
   const chips=(k,o)=>`<div class="chips">${o.map(([v,t])=>`<button class="chip" data-jk="${k}" data-v="${v}" aria-pressed="${String(jb[k]||0)===String(v)}">${t}</button>`).join('')}</div>`;
   const sub=(l,inner)=>`<div style="display:grid;gap:4px"><span class="muted" style="font-size:.78rem">${l}</span>${inner}</div>`;
   const WO=WOPT.map(([v,t])=>[v,t+(v==='0'?' · stock':'')]);
   const panel=(p,name,q)=>{const ck=p+'C',b=sp[ck],mo=cornerOpts(ck);return `<div class="row plate-ctl" style="display:grid;gap:10px"><span class="label" style="font-size:.86rem;color:var(--fg)">${name}</span>
-    <div style="display:grid;gap:8px"><span class="label">Corner magnets · 4 × ${jSz(b)} pockets</span>${sub('Magnet',chips(ck,mo))}${myMagChips(`data-jk="${ck}"`,jb[ck],m=>m.d<=5||m.d===b.d&&m.t===b.t&&mo.some(([v])=>v===m.g))}${sub('Washers under each corner',chips(p+'CW',WO))}</div>
+    <div style="display:grid;gap:8px"><span class="label">Corner magnets · 4 × ${jSz(b)} pockets</span>${sub('Grade',chips(ck,mo))}${sub('Thickness',chips(p+'Ct',thickOpts(ck)))}${myMagChips(`data-jk="${ck}"`,jb[ck],m=>m.d<=5||m.d===b.d&&mo.some(([v])=>v===m.g)&&thickOpts(ck).some(([v,t])=>t.startsWith(`${m.d} × ${m.t} mm`)))}${sub('Washers under each corner',chips(p+'CW',WO))}</div>
     <div style="display:grid;gap:8px"><span class="label">Middle magnets · ${q} × ${jSz(sp.mid)} pockets</span>${sub('Fitted',chips(p+'M',[[1,'In · stock'],[0,'Leave empty']]))}
      ${jb[p+'M']?sub('Magnet',chips(p+'MX',[['',sp.mid.g+' '+jSz(sp.mid)+' · stock']]))+myMagChips(`data-jk="${p}MX"`,jb[p+'MX'],m=>m.d>5||m.d===sp.mid.d&&m.t===sp.mid.t&&m.g===sp.mid.g)+sub('Washers under each middle magnet',chips(p+'MW',WO)):''}</div></div>`;};
   $('#jctl').innerHTML=`<div class="head"><span class="src ours" style="justify-self:start">Your build</span><h2>Build your own</h2><p class="muted">Set up Panel A in full, then Panel B: corner magnets and their washers, then the middle magnets and theirs. Hold, stops and the simulator update as you go. It's an estimate from the magnet layout, so test by hand.</p></div>${jSizeBar()}${myFitNote()}`+
@@ -1817,7 +1820,7 @@ function renderJBuild(){
    `<p class="muted" style="font-size:.84rem">${sp.swap?'Your N42 8 × 2 mm magnets are 8 mm across, so they don\'t fit the Mini\'s 7 mm corner pockets.':'On the Standard, Panel A\'s corner magnets are 7 mm across and Panel B\'s are 8 mm, so the corners can\'t swap between panels. Your N42 8 × 2 mm magnets fit Panel B only.'}</p>`+
    `<div class="nav"><button class="btn ghost" id="jreset">Reset to stock</button></div>`;
   $('#jctl').querySelectorAll('[data-jsize]').forEach(b=>b.addEventListener('click',()=>jSetSize(b.dataset.jsize)));
-  $('#jctl').querySelectorAll('[data-jk]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.jk,v=b.dataset.v;jb[k]=k.endsWith('MX')?v:(v===''?0:isNaN(+v)?v:+v);renderJBuild();}));
+  $('#jctl').querySelectorAll('[data-jk]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.jk,v=b.dataset.v;jb[k]=k.endsWith('MX')?v:(v===''?0:isNaN(+v)?v:+v);if(k.endsWith('Ct')&&MYM[jb[k[0]+'C']])jb[k[0]+'C']=jStock(jsize)[k[0]+'C'];if(k==='aC'||k==='bC'){if(MYM[v])jb[k+'t']=0;if(v==='N42')jb[k+'t']=JSPEC[jsize][k].t===2?0:2;}renderJBuild();}));
   $('#jreset').addEventListener('click',()=>{Object.assign(jb,jStock(jsize));renderJBuild();});
   const c={...jb},L=jLayout(c),{N,W,r}=jNotes(c);
   $('#jout').innerHTML=`<div class="head"><span class="label">${jSame(c,st)?'Matches: Out of the box':'Your build'} · ${sp.n}</span>
