@@ -618,7 +618,7 @@ header.top{border-top:3px solid var(--accent);background:color-mix(in srgb,var(-
             <tr><td>Creation Mountain Mini</td><td>41 × 25 × 11.5 mm</td></tr>
             <tr><td>Shuriken Mini</td><td>41.5 × 25 × 14.5 mm</td></tr>
           </tbody></table></div>
-          <p class="muted" style="font-size:.86rem">Creation Mountain: titanium with a 316 stainless steel base plate. Shuriken: titanium, with a central finger groove.</p>
+          <p class="muted" style="font-size:.86rem">Creation Mountain: titanium with a 316 stainless steel base plate. Shuriken: titanium, with a central finger groove. Joker: same magnet layout as the Standard.</p>
         </div>
         <div style="display:grid;gap:10px"><h2>In the box</h2>
           <div class="tbl"><table class="htable boxes"><tbody>
@@ -766,7 +766,7 @@ header.top{border-top:3px solid var(--accent);background:color-mix(in srgb,var(-
     <p class="note">Videos by EndlessGO.</p>
   </section>
 </main>
-<footer><div class="wrap">Unofficial guides. TITA Pro is made by PEL Studio, Groove by MOT, Aura Sand by Peacock, Creation Mountain and Shuriken by JJ EDC, Polar Front by DR EDC, Heart Feather and Heart Flutter by YY EDC, the Suan QS Spinner by E-Go, and the Blade Spinner by Freak Mech Studio.</div></footer>
+<footer><div class="wrap">Unofficial guides. TITA Pro is made by PEL Studio, Groove by MOT, Aura Sand by Peacock, Creation Mountain, Shuriken and Joker by JJ EDC, Polar Front by DR EDC, Heart Feather and Heart Flutter by YY EDC, the Suan QS Spinner by E-Go, and the Blade Spinner by Freak Mech Studio.</div></footer>
 
 <script>
 /* ---------- Data ---------- */
@@ -1793,7 +1793,7 @@ function jSteps(c){
   return stepsBox(s);
 }
 function jSheet(){const c=jStock(jsize),sp=JSPEC[jsize],L=jLayout(c);
-  return `<div class="head"><div class="row"><span class="label">Creation Mountain · Shuriken · ${sp.n} · 6 × 8</span></div><h2>Out of the box</h2><p>${esc(jFeel(c))}</p></div>
+  return `<div class="head"><div class="row"><span class="label">Creation Mountain · Shuriken${jsize==='std'?' · Joker':''} · ${sp.n} · 6 × 8</span></div><h2>Out of the box</h2><p>${esc(jFeel(c))}${jsize==='std'?' The Joker uses this same stock layout, so everything for the Standard applies to it too.':''}</p></div>
    <div class="meter"><div><span class="label">Hold · 100%</span>${bars(jHold(c))}</div><div><span class="label">Stops</span><span style="font:600 .9rem var(--mono)">${L.HOLDS.length}</span></div><div></div></div>
    ${jSimHTML(c,L)}
    <div class="split">${drawBox(jDiagram(c),jLeg(c),'Drawn from JJ EDC\'s layout drawing; spacing is approximate.')}
@@ -2216,7 +2216,7 @@ const GUIDES=[
  {id:'tita',n:'TITA Pro',by:'PEL Studio',kind:'magnetic + mechanical',type:'Modular magnetic + mechanical',count:`${ALL.length} setups`,blurb:'Buckyballs, detent magnets, limit blocks and spring balls: eight official modes from the manual plus twelve more worked out from them, and a mixer.',tabs:'tita'},
  {id:'groove',n:'MOT Groove',by:'MOT',kind:'bead and spring',type:'Bead and spring · push + rotate',count:'Groove and Groove Ultra',blurb:'The card plans and hole maps for the Groove and the Groove Ultra, with builders to try your own.',tabs:'groove'},
  {id:'aura',n:'Aura Sand Slim Pro',by:'Peacock',kind:'fancy play',type:'Floating · fancy play 8 × 6',count:`${ASET.length} magnet setups`,blurb:'N52 and N45 corner magnet setups with halfmoon spacers or pads, long halfmoon and foam pad options, and what each one changes.',tabs:'aura'},
- {id:'jj',n:'Creation Mountain / Shuriken',by:'JJ EDC',kind:'infinite slider',type:'Infinite slider · 6 × 8',count:'Standard and Mini',blurb:'The 14-magnet layouts both sliders share, in Standard and Mini, a simulator of where Panel A holds, and a builder.',tabs:'jj'},
+ {id:'jj',n:'Creation Mountain / Shuriken / Joker',by:'JJ EDC',kind:'infinite slider',type:'Infinite slider · 6 × 8',count:'Standard and Mini',blurb:'The 14-magnet layouts these sliders share, in Standard and Mini (the Joker uses the Standard), a simulator of where Panel A holds, and a builder.',tabs:'jj'},
  {id:'pf',n:'Polar Front',by:'DR EDC',kind:'fancy play',type:'Floating · fancy play 8 × 6',count:'Stock + builder',blurb:'The out-of-the-box magnet layout and a builder for corner magnets and washers on either side.',tabs:'pf'},
  {id:'hf',n:'Heart Feather / Flutter',by:'YY EDC',kind:'fancy play',type:'Floating · fancy play 8 × 6',count:'Stock + builder',blurb:'The out-of-the-box magnet layout and a builder for corner magnets and washers on either side.',tabs:'hf'},
  {id:'ego',n:'Suan QS Spinner',by:'E-Go',kind:'spinner',type:'Spinner · video guides',count:'2 video guides',blurb:'Removing the tuning fork, fitting 6 mm buckyballs, and the pin setup.',tabs:'ego'},
