@@ -1283,16 +1283,19 @@ const OWN={'N42 8 × 2 mm':20};
 // Magnets you have across your sliders (stock and spares). Size is diameter × thickness.
 const MYMAGS=[
  {id:'m52_8x25',g:'N52',d:8,t:2.5,from:'Aura, Polar Front'},
- {id:'m52_8x2',g:'N52',d:8,t:2,from:'Aura, Polar Front, Creation Mountain / Shuriken'},
- {id:'m42_8x2',g:'N42',d:8,t:2,from:'your spares'},
- {id:'m45_7x3',g:'N45',d:7,t:3,from:'Heart Feather / Flutter'},
- {id:'m35_7x3',g:'N35',d:7,t:3,from:'Creation Mountain / Shuriken'},
- {id:'m35_5x3',g:'N35',d:5,t:3,from:'Creation Mountain / Shuriken, JJ EDC spares'},
- {id:'m25_5x3',g:'N25',d:5,t:3,from:'Heart Feather / Flutter'},
- {id:'m52_5x2',g:'N52',d:5,t:2,from:'Polar Front'},
- {id:'m52_7x3',g:'N52',d:7,t:3,from:'your spares'},
- {id:'m52_5x3',g:'N52',d:5,t:3,from:'your spares'},
- {id:'m45_5x3',g:'N45',d:5,t:3,from:'your spares'}];
+ {id:'m52_8x2',g:'N52',d:8,t:2,from:'your spares box'},
+ {id:'m45_8x25',g:'N45',d:8,t:2.5,from:'your spares box'},
+ {id:'m45_8x2',g:'N45',d:8,t:2,from:'your spares box'},
+ {id:'m42_8x2',g:'N42',d:8,t:2,from:'your spares box'},
+ {id:'m52_7x3',g:'N52',d:7,t:3,from:'your spares box'},
+ {id:'m45_7x3',g:'N45',d:7,t:3,from:'your spares box'},
+ {id:'m35_7x3',g:'N35',d:7,t:3,from:'your spares box'},
+ {id:'m52_5x3',g:'N52',d:5,t:3,from:'your spares box'},
+ {id:'m45_5x3',g:'N45',d:5,t:3,from:'your spares box'},
+ {id:'m35_5x3',g:'N35',d:5,t:3,from:'your spares box'},
+ {id:'m25_5x3',g:'N25',d:5,t:3,from:'your spares box'},
+ {id:'m52_5x2',g:'N52',d:5,t:2,from:'your spares box'}];
+const SPARE=nm=>MYMAGS.some(m=>magN(m)===nm&&m.from==='your spares box');
 const MYM=Object.fromEntries(MYMAGS.map(m=>[m.id,m]));
 const MGR={N52:1,N45:.93,N42:.91,N35:.83,N25:.71};
 const magN=m=>`${m.g} ${m.d} × ${m.t} mm`;
@@ -1463,7 +1466,7 @@ function renderABuild(){
   const m={id:'build',src:'mix',n:'Your build',c8:ab.c8,c6:ab.c6},mods={mid:ab.mid,foam:ab.foam},rel=aRelM(m,mods),hold=aHold(m,mods),cr=Math.min(5,aCrunch(m,mods)),flow=FOAM[ab.foam].flow;
   const REF={c8:AC8_STOCK,c6:{g:'N52',t:2.5,metal:0,hm:null}},eff=[];['c6','c8'].forEach(sd=>{const c=ab[sd],r=REF[sd],n=sd==='c6'?'6 side':'8 side';['g','t','metal','hm','pvc'].forEach(k=>{const cv=c[k]??'none',rv=r[k]??'none';if(String(cv)===String(rv))return;const t=AEFF[k][cv]||(k==='metal'?'No metal spacer: a little less pull.':k==='hm'?'No halfmoon piece: nothing softening the pull.':'');if(t)eff.push(`${n}: ${t}`);});});Object.entries(AMID).forEach(([k,[n,q,wk]])=>{const id=ab[k]||'m52_5x2';if(id!=='m52_5x2'){const p=Math.round((magMom(MYM[id])/magMom(MYM.m52_5x2)-1)*100);eff.push(`${n} middles: ${magN(MYM[id])} from ${MYM[id].from}. About ${Math.abs(p)}% ${p>0?'more':'less'} pull, so ${p>0?'firmer':'lighter'} middle stops.${MYM[id].d!==5?` It's ${MYM[id].d} mm across, not 5 mm, so check it fits the pocket.`:''}`);}if(ab[wk])eff.push(`${n} middles: ${wName(ab[wk])} under each one softens the middle stops.`);});
   if(!eff.length)eff.push('Same magnets as out of the box.');
-  const W=[],need={},box={'N52 8 × 2.5 mm':4,'N52 8 × 2 mm':4,...OWN};[ab.c8,ab.c6].forEach(c=>{if(c.x){W.push(`${slotN(c,8)} from ${MYM[c.x].from}: check it fits the pocket in width and depth.`);return;}const k=`${c.g} 8 × ${c.t} mm`;need[k]=(need[k]||0)+4;});Object.entries(need).forEach(([k,q])=>{const extra=q-(box[k]||0);if(extra>0)W.push(`You'll need to buy ${extra} × ${k} magnets${box[k]?`: you only have ${box[k]}`:''}.`);});if(rel<aRel(ASET.find(x=>x.id==='n45'))*.95)W.push('Weaker than N45 on halfmoon spacers: expect it to come apart with power or speed.');if(rel>1.05)W.push('Stronger than out of the box: firmer, but more effort to slide.');
+  const W=[],need={},box={'N52 8 × 2.5 mm':4,'N52 8 × 2 mm':4,...OWN};[ab.c8,ab.c6].forEach(c=>{if(c.x){W.push(`${slotN(c,8)} from ${MYM[c.x].from}: check it fits the pocket in width and depth.`);return;}const k=`${c.g} 8 × ${c.t} mm`;need[k]=(need[k]||0)+4;});Object.entries(need).forEach(([k,q])=>{const extra=q-(box[k]||0);if(extra>0&&!SPARE(k))W.push(`You'll need to buy ${extra} × ${k} magnets${box[k]?`: you only have ${box[k]}`:''}.`);});if(rel<aRel(ASET.find(x=>x.id==='n45'))*.95)W.push('Weaker than N45 on halfmoon spacers: expect it to come apart with power or speed.');if(rel>1.05)W.push('Stronger than out of the box: firmer, but more effort to slide.');
   const ref=ASET.find(x=>x.id!=='build'&&JSON.stringify([x.c8,x.c6].map(c=>[c.g,c.t,c.metal||0,c.hm||null,c.x||null]))===JSON.stringify([ab.c8,ab.c6].map(c=>[c.g,c.t,c.metal||0,c.hm||null,c.x||null])));
   $('#about').innerHTML=`<div class="head"><span class="label">${ref?'Matches: '+esc(ref.n):ab.from?'Based on '+esc(ab.from)+', changed':'Your build'}</span>
      <div class="meter"><div><span class="label">Hold · ${Math.round(rel*100)}%</span>${bars(hold)}</div><div><span class="label">Crunch</span>${bars(cr)}</div><div><span class="label">Flow</span>${bars(flow)}</div></div>
@@ -1768,7 +1771,7 @@ function jNotes(c){
   if(!c.bM)N.push('Panel B middle empty: fewer stops in the middle, so longer, smoother runs between the corner holds.');
   {const have={},need={};[sp0.aC,sp0.bC].forEach(m=>{const k=`${m.g} ${jSz(m)}`;have[k]=(have[k]||0)+4;});have['N42 8 × 2 mm']=(have['N42 8 × 2 mm']||0)+20;have['N52 7 × 3 mm']=99;
    [['aC',J.aC],['bC',J.bC]].forEach(([k,M])=>{if(MYM[c[k]])return;const nm=`${M.g} ${jSz(M)}`;need[nm]=(need[nm]||0)+4;});
-   Object.entries(need).forEach(([nm,q])=>{const x=q-(have[nm]||0);if(x>0){const inv=MYMAGS.find(m=>magN(m)===nm);W.push(inv?`You'll need ${x} more ${nm} magnets than this slider has: take them from your ${inv.from}, or buy them.`:`You'll need to buy ${x} × ${nm} magnets: the slider ${have[nm]?`only has ${have[nm]}`:'doesn\'t come with these'}.`);}});}
+   Object.entries(need).forEach(([nm,q])=>{const x=q-(have[nm]||0);if(x>0&&SPARE(nm)){N.push(`${nm}: take ${x} from your spares box.`);return;}if(x>0){const inv=MYMAGS.find(m=>magN(m)===nm);W.push(inv?`You'll need ${x} more ${nm} magnets than this slider has: take them from your ${inv.from}, or buy them.`:`You'll need to buy ${x} × ${nm} magnets: the slider ${have[nm]?`only has ${have[nm]}`:'doesn\'t come with these'}.`);}});}
   const sk=jStock(c.size),spc=JSPEC[c.size];[['Panel A corners','aC',spc.aC],['Panel A middle magnets','aMX',spc.mid],['Panel B corners','bC',spc.bC],['Panel B middle magnets','bMX',spc.mid]].forEach(([n,k,b])=>{const M=MYM[c[k]];if(!M||(k.endsWith('MX')&&!c[k[0]+'M']))return;const p=Math.round((magMom(M)/magMom({...b,g:k.endsWith('MX')?b.g:sk[k]})-1)*100);N.push(`${n}: ${magN(M)} from ${M.from}. About ${Math.abs(p)}% ${p<0?'less':'more'} pull than stock${M.d!==b.d||M.t!==b.t?`. The pocket is made for ${jSz(b)}, so check it fits in width and depth`:''}.`);});
   if(!N.length)N.push('This is the stock layout.');
   return {N,W,r};
@@ -1894,7 +1897,8 @@ function pNeed(G,m){const c={},buy=[],need={};
     wAdd(c,cc.w,4);
     if(p.mid!==G.stock[k].mid){const M=MYM[p.mid],key=`${magN(M)} magnet (from ${M.from})`;c[key]=(c[key]||0)+q;}
     wAdd(c,p.mw,q);});
-  Object.entries(need).forEach(([nm,q])=>{const h=G.have[nm]||0,extra=Math.max(0,q-h),src=nm==='N42 8 × 2 mm'||nm==='N52 7 × 3 mm'?'yours':'stock';
+  Object.entries(need).forEach(([nm,q])=>{const h=G.have[nm]||0,extra=Math.max(0,q-h),own=nm==='N42 8 × 2 mm'||nm==='N52 7 × 3 mm',src=own?'yours':'stock';
+    if(extra&&SPARE(nm)){c[`${nm} magnet (${h&&!own?h+' stock, ':''}${h&&!own?extra:q} from your spares box)`]=q;return;}
     c[extra?`${nm} magnet (${q-extra?q-extra+' '+src+', ':''}${extra} to buy)`:`${nm} magnet (${src})`]=q;if(extra)buy.push(`${extra} × ${nm}`);});
   return {c,buy};}
 function pNotes(G,m){const N=[],W=[],r=pRel(G,m);
