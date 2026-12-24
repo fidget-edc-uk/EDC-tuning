@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
-/* Hub: menu of slider guides (TITA Pro, MOT Groove, Aura Sand), each a compact workbench. Dark-first, copper accent; drawings always light like the printed manuals. */
+/* Hub: menu of slider guides (MOT Groove, Aura Sand and more), each a compact workbench. Dark-first, copper accent; drawings always light like the printed manuals. */
 :root{
   --bg:#1b1e22; --surface:#24282d; --surface-2:#2c3137; --line:#3a4047;
   --fg:#e8ebee; --muted:#9ba4ad; --hi:rgba(255,255,255,.06); --lo:rgba(0,0,0,.35);
@@ -33,7 +33,7 @@
   --a-tita:#94591a; --a-groove:#7f600b; --a-aura:#6845a3; --a-jj:#2c5ba3; --a-pf:#1b6f74; --a-hf:#a33d6c; --a-ego:#3d7531; --a-blade:#4d5661;
   --accent:#2c5ba3; --on-accent:#ffffff; --body:#8a8f97; --bucky-rim:#555a61; --ceramic:#4a8fd0; --mag:#ffffff;
   --ok:#2f8a55; --no:#c0473b; --warn:#a8620f; --var:#2f6db0; color-scheme:light}
-:root[data-g="tita"]{--accent:var(--a-tita)}:root[data-g="groove"]{--accent:var(--a-groove)}:root[data-g="aura"]{--accent:var(--a-aura)}:root[data-g="jj"]{--accent:var(--a-jj)}:root[data-g="pf"]{--accent:var(--a-pf)}:root[data-g="hf"]{--accent:var(--a-hf)}:root[data-g="ego"]{--accent:var(--a-ego)}:root[data-g="blade"]{--accent:var(--a-blade)}
+:root[data-g="groove"]{--accent:var(--a-groove)}:root[data-g="aura"]{--accent:var(--a-aura)}:root[data-g="jj"]{--accent:var(--a-jj)}:root[data-g="pf"]{--accent:var(--a-pf)}:root[data-g="hf"]{--accent:var(--a-hf)}:root[data-g="ego"]{--accent:var(--a-ego)}:root[data-g="blade"]{--accent:var(--a-blade)}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"])[data-g]{--on-accent:#ffffff}}
 :root[data-theme="light"][data-g]{--on-accent:#ffffff}
 *{box-sizing:border-box}
@@ -279,7 +279,7 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em}
 h1{font-weight:800}h2{font-weight:750}h3{font-weight:650}
 .label{font:600 .8rem/1.35 var(--bodyf);font-stretch:90%;letter-spacing:0;text-transform:none;color:var(--muted)}
 header.top{border-top:3px solid var(--accent);background:color-mix(in srgb,var(--bg) 90%,transparent)}
-:root:not([data-g]) header.top{border-top:0;border-image:linear-gradient(90deg,var(--a-tita),var(--a-groove),var(--a-aura),var(--a-jj),var(--a-pf),var(--a-hf),var(--a-ego),var(--a-blade)) 1;border-top:3px solid}
+:root:not([data-g]) header.top{border-top:0;border-image:linear-gradient(90deg,var(--a-groove),var(--a-aura),var(--a-jj),var(--a-pf),var(--a-hf),var(--a-ego),var(--a-blade)) 1;border-top:3px solid}
 .topbar h1{font-size:clamp(1.3rem,3.2vw,1.8rem)}
 .tabs{background:var(--surface-2);box-shadow:inset 0 1px 2px var(--lo)}
 .tab[aria-selected="true"]{box-shadow:0 1px 0 var(--hi) inset,0 1px 2px var(--lo)}
@@ -348,11 +348,6 @@ header.top{border-top:3px solid var(--accent);background:color-mix(in srgb,var(-
     <div class="topbar">
       <button class="back" id="back" hidden>← All guides</button>
       <div class="t"><span class="label" id="hlabel">EDC Tuning</span><h1 id="htitle">EDC Tuning</h1></div>
-      <div class="tabs" role="tablist" aria-label="TITA Pro sections" data-g="tita">
-        <button class="tab" role="tab" data-tab="setups" aria-selected="true">Setups</button>
-        <button class="tab" role="tab" data-tab="mix" aria-selected="false">Mix your own</button>
-        <button class="tab" role="tab" data-tab="kit" aria-selected="false">Kit &amp; tips</button>
-      </div>
       <div class="tabs" role="tablist" aria-label="MOT Groove sections" data-g="groove">
         <button class="tab" role="tab" data-tab="setups" aria-selected="true">Setups</button>
         <button class="tab" role="tab" data-tab="build" aria-selected="false">Build your own</button>
@@ -387,46 +382,6 @@ header.top{border-top:3px solid var(--accent);background:color-mix(in srgb,var(-
   <section id="g-home">
     <div class="hero"><h1>EDC Tuning</h1><p>Pick a slider or spinner. Each guide shows the setups, the parts to pull and the steps, with drawings, simulators or videos so you can see a setup before you open it up.</p></div>
     <div id="menu" class="cats"></div>
-  </section>
-
-  <!-- ===== TITA Pro ===== -->
-  <section id="g-tita" hidden>
-    <div data-panel="setups">
-      <div class="bench">
-        <div class="list">
-          <div id="filters" hidden></div>
-          <div id="items"></div>
-        </div>
-        <div class="card" id="sheet" aria-live="polite"></div>
-      </div>
-    </div>
-    <div data-panel="mix" hidden>
-      <div class="bench">
-        <div class="card ctl" id="mixctl"></div>
-        <div class="card" id="mixsheet" aria-live="polite"></div>
-      </div>
-    </div>
-    <div data-panel="kit" hidden>
-      <div class="kitgrid">
-        <div style="display:grid;gap:10px"><h2>The accessory kit</h2><div class="tbl"><table><thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col">For</th></tr></thead><tbody id="kit"></tbody></table></div></div>
-        <div style="display:grid;gap:10px"><h2>Tips</h2>
-          <ul class="tips">
-            <li><b>Work over metal</b>Rest it on a metal tray before lifting a body half; the magnets cling to the metal instead of jumping out.</li>
-            <li><b>Detent slot faces one way</b>Fit it with the narrow edge facing outward.</li>
-            <li><b>Lift magnets cleanly</b>A magnet puller or holder makes re-tuning far easier. Keep small parts in a dish.</li>
-            <li><b>Paragraph magnet slot</b>PEL Studio's name for the detent slot. Use it to shorten the trigger travel in long slide mode, or for other magnetic stages. Swapping the buckyball for an ordinary magnet gives a different feedback.</li>
-            <li><b>5x6 magnets need an EVA pad</b>The limit blocks only take 5x4 magnets and stop them flying off while you work. For the stronger 5x6, take the block out and seat the magnet on a black EVA pad instead.</li>
-            <li><b>Screws go with springs</b>Every official mode fits one limit screw per spring ball: Factory 1, Pure mechanical, Dense and Jumping ball 2. Setups with only limit blocks or magnets (Long slide, Pure buckyball, Dual snap, Short jumps) fit none.</li>
-            <li><b>Limit screw, in four moves</b>1. Start the screw, stopping just below the back surface. 2. Drop in spring, brass plunger, ceramic ball; push the strip in. 3. Two full turns. 4. Slide the strip back and forth to check it's held.</li>
-            <li class="warn"><b>Better less than more</b>Overtightening a limit screw locks the strip solid and can damage the body.</li>
-            <li><b>Keep the track clean</b>Grit scratches it. Blu Tack lifts debris; isopropyl alcohol for metal parts.</li>
-            <li><b>Magnet strength</b>Every magnet in the kit is N52, so strength changes come from size and how many you fit. A 5x6 pulls harder than the stock 5x4, so the slider hits the end harder and snaps home faster. The limit blocks only take 5x4, so a 5x6 sits on one of the black EVA pads instead.</li>
-            <li class="warn"><b>Magnet safety</b>Strong N52 magnets and balls. Keep away from young children.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <p class="note">Unofficial, written from PEL Studio's <a href="https://nxedc.com/blogs/mastery-hub/tita-pro-complete-instruction-manual" target="_blank" rel="noopener">TITA Pro manual</a>. <span class="src off">Official</span> setups are from the manual; <span class="src var">Manual variant</span> setups use a tweak the manual suggests; <span class="src ours">Our idea</span> setups are worked out from the official ones, so try them and see. Drawings are simplified and detent positions approximate.</p>
   </section>
 
   <!-- ===== MOT Groove ===== -->
@@ -766,78 +721,9 @@ header.top{border-top:3px solid var(--accent);background:color-mix(in srgb,var(-
     <p class="note">Videos by EndlessGO.</p>
   </section>
 </main>
-<footer><div class="wrap">Unofficial guides. TITA Pro is made by PEL Studio, Groove by MOT, Aura Sand by Peacock, Creation Mountain, Shuriken and Joker by JJ EDC, Polar Front by DR EDC, Heart Feather and Heart Flutter by YY EDC, the Suan QS Spinner by E-Go, and the Blade Spinner by Freak Mech Studio.</div></footer>
+<footer><div class="wrap">Unofficial guides. Groove is made by MOT, Aura Sand by Peacock, Creation Mountain, Shuriken and Joker by JJ EDC, Polar Front by DR EDC, Heart Feather and Heart Flutter by YY EDC, the Suan QS Spinner by E-Go, and the Blade Spinner by Freak Mech Studio.</div></footer>
 
 <script>
-/* ---------- Data ---------- */
-const KIT=[['Magnets'],['5x6 mm N52',4,'Stronger end magnet. Too tall for the limit blocks, so it sits on an EVA pad'],['5x4 mm N52',4,'Stock end magnet; the only size the limit blocks take'],['4x3 mm N52',4,'Return magnet'],['4x1 mm N52',10,'Detent slot magnets'],
- ['Balls'],['5 mm N52 buckyball',5,'Main striking ball'],['4 mm N52 buckyball',4,'Smaller striking ball'],['4.76 mm zirconia ball',5,'Partner for the buckyball to strike'],['5.5 mm zirconia ball',2,'Spacer for pure mechanical mode'],
- ['Screws, springs, plungers'],['M2x5 screw',5,'Limit screws, locking the body'],['M2x4 screw',5,'Track and detent slot'],['0.25x3x4.5 Ruida spring',1,'Factory spring'],['0.25x3x4 piano steel spring',2,'Shorter spring, dense high-low sound'],['3 mm zirconia ball',5,'Spring ball'],['Brass plunger',3,'Between spring and ball'],
- ['Other'],['Magnet limit block',2,'Holds a 5x4 magnet at the end of travel; keeps it from flying off while you work'],['EVA soft pad (adhesive)',3,'Seats and positions a 5x6 magnet in place of a limit block'],['EVA soft pad (no adhesive)',3,'Seats and positions a 5x6 magnet in place of a limit block'],['POM limit strip',1,'Long slide and mechanical modes']];
-const DET={0:[],1:[4],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],9:[0,1,2,3,4,5,6,7,8]};
-const BALLNAME={B:'5 mm buckyball',b:'4 mm buckyball',M:'3 mm cylinder magnet',C:'4.76 mm ceramic ball',L:'5.5 mm ceramic spacer'};
-const SPR={none:[],factory:['Ruida 0.25x3x4.5'],two:['Ruida 0.25x3x4.5','piano steel 0.25x3x4'],twopiano:['piano steel 0.25x3x4','piano steel 0.25x3x4'],piano:['piano steel 0.25x3x4']};
-// m: det (count), blocks (0/1/2), blockMag, ret [], balls [[type,y]], spr key, screws, play
-const OFF=[
- {id:'factory',n:'Factory: end feedback with high-low sound',fam:'Hybrid',f:['impact','clicks'],tag:'Strong end impact plus mechanical clicks',
-  feel:'The buckyball strikes a ceramic ball at both ends for a strong end impact, blended with mechanical clicks. Push only half way to bring out the high-low click.',
-  det:0,blocks:2,blockMag:'5x4',ret:[],balls:[['C',.72],['B',.8],['C',.88]],spr:'factory',screws:1,play:'Half pushes for the high-low click; end to end for the impact.'},
- {id:'long',n:'Long slide plate detent',fam:'Buckyball',f:['slide'],tag:'The classic TITA long slide',
-  feel:'A long slide where the buckyball strikes the ceramic ball. One small detent magnet adds a stop along the way.',
-  det:1,blocks:1,blockMag:'5x4',ret:['bottom'],balls:[['C',.13],['B',.21]],spr:'none',screws:0,play:'Slide end to end; move the detent magnet to move the stop.'},
- {id:'mech',n:'Pure mechanical high-low sound',fam:'Mechanical',f:['clicks'],tag:'Crisp clicks, no buckyball',
-  feel:'No buckyball. Two spring-loaded balls give crisp high-low clicks; a 5.5 mm ceramic ball spaces the two bodies.',
-  det:0,blocks:0,ret:[],balls:[['L',.5]],spr:'two',screws:2,play:'Steady pushes both ways for clean high-low clicks.'},
- {id:'bucky',n:'Pure buckyball end feedback',fam:'Buckyball',f:['impact'],tag:'Two-way strikes, sticky centre stage',
-  feel:'No spring ball. The buckyball strikes in both directions, and a single centre magnet adds a sticky stage you feel as a tingle.',
-  det:1,blocks:2,blockMag:'5x4',ret:['top','bottom'],balls:[['C',.7],['B',.78],['C',.86]],spr:'none',screws:0,play:'Push smoothly end to end and feel the sticky middle.'},
- {id:'dense',n:'Dense ultra-short stacked impact',fam:'Mechanical',f:['impact','clicks'],tag:'Very short travel, stacked hits',
-  feel:'Balls fill the track, so travel is tiny and impacts stack. Slow one-way pushes give high-low clicks; fast two-way pushes give stacked end hits.',
-  det:4,blocks:0,ret:[],balls:[['B',.12],['C',.24],['C',.34],['C',.44],['C',.54],['C',.64],['B',.76]],spr:'two',screws:2,play:'Slow pushes for clicks; quick back-and-forth for stacked hits.'},
- {id:'jump',n:'Dense upward-push jumping ball',fam:'Mechanical',f:['jumps','clicks'],tag:'High-low clicks plus a jump stage',
-  feel:'High-low clicks both ways. Hold it upright and push up for an extra stage where the ball jumps and snaps to the magnet.',
-  det:5,blocks:0,ret:[],balls:[['B',.18],['C',.45],['C',.55],['B',.78]],spr:'two',screws:2,play:'Hold it vertically and push upward.'},
- {id:'dual',n:'Pure magnetic dual-detent snap',fam:'Magnetic',f:['jumps'],tag:'Two-stage snaps that drop back',
-  feel:'Purely magnetic: two stages each way. Push up, let go, and it falls back through its stages on its own.',
-  det:5,blocks:0,ret:[],balls:[['B',.2],['C',.35],['B',.5],['C',.65],['B',.8]],spr:'none',screws:0,play:'Push up, release, let it drop.'},
- {id:'short',n:'Pure magnetic multiple short jumps',fam:'Magnetic',f:['jumps'],tag:'The simplest magnetic feel',
-  feel:'Push slowly and feel the buckyball tugged from magnet to magnet, with a light vibration at each.',
-  det:5,blocks:0,ret:[],balls:[['B',.5]],spr:'none',screws:0,play:'Slow pushes to feel each pull.'}
-];
-OFF.forEach(m=>m.src='off');
-const D=(base,o)=>Object.assign(JSON.parse(JSON.stringify(OFF.find(x=>x.id===base))),{base},o);
-const MORE=[
- D('long',{id:'long-free',src:'var',n:'Free long slide',tag:'Long slide, no stop',change:'Detent magnet removed',det:0,
-  feel:'The classic long slide with nothing in the way: one clean run, then the buckyball strikes the ceramic ball.',play:'Long, unbroken slides end to end.'}),
- D('short',{id:'short-crisp',src:'var',n:'Crisp magnetic jumps',tag:'Sharper jumps',change:'Buckyball swapped for a 3 mm cylinder magnet',balls:[['M',.5]],
-  feel:'The manual suggests a 3 mm cylindrical magnet in place of the buckyball for crisper feedback at each jump.',play:'Slow pushes; each step should feel sharper.'}),
- D('factory',{id:'factory-strong',src:'ours',n:'Factory, harder end hit',tag:'Stronger pull at the ends',change:'Limit blocks and 5x4 magnets swapped for 5x6 magnets on EVA pads',blockMag:'5x6',
-  feel:'PEL Studio says the EVA pads are there to use 5x6 magnets for stronger magnetic feedback. The limit blocks only take 5x4, so the 5x6 magnets sit on EVA pads at each end instead, for a firmer pull and a harder strike.',play:'End-to-end pushes to feel the stronger snap.'}),
- D('factory',{id:'factory-centre',src:'ours',n:'Factory with a centre stop',tag:'High-low clicks plus a sticky middle',change:'One 4x1 magnet added at the centre of the detent slot',det:1,f:['impact','clicks','jumps'],
-  feel:'Borrows the sticky centre stage from pure buckyball end feedback and adds it to the factory setup, so you get impacts, clicks and a pause in the middle.',play:'Push through slowly to feel the middle catch.'}),
- D('factory',{id:'factory-even',src:'ours',n:'Factory, even top to bottom',tag:'Same feel all the way along, no end snap',change:'Limit blocks and ceramic balls out, five detent magnets in (every other hole), and a second spring added',
-  det:5,blocks:0,ret:[],balls:[['B',.5]],spr:'two',screws:2,f:['clicks','jumps'],
-  feel:'Takes away what makes the factory ends jump: no limit-block magnets pulling the buckyball in and no ceramic balls for it to strike, so the ends become a soft stop. Five detent magnets, one in every other hole, give light magnetic steps along the track, and two springs give the high-low clicks. It follows the same pairing as the official upward-push jumping ball mode: detent magnets and two springs, with no limit blocks or return magnets. For no magnetic feel at all, use Pure mechanical.',
-  play:'Slow, steady pushes end to end.'}),
- D('factory',{id:'factory-dense',src:'ours',n:'Factory, denser click',tag:'Firmer high-low click',change:'Ruida spring swapped for the shorter piano steel spring',spr:'piano',
-  feel:'The kit marks the piano steel spring for dense high-low sound, so expect a firmer, denser click with the same end impact.',play:'Half pushes to compare the click with stock.'}),
- D('long',{id:'long-strong',src:'ours',n:'Long slide, firm landing',tag:'Harder snap at the top',change:'Top limit block swapped for a 5x6 magnet on an EVA pad',blockMag:'5x6',
-  feel:'The long slide with a stronger 5x6 magnet at the top, seated on an EVA pad because the limit block only takes 5x4. The slide lands with a firmer snap and stronger strike.',play:'Full-length slides up to the top.'}),
- D('bucky',{id:'bucky-smooth',src:'ours',n:'Buckyball end feedback, smooth',tag:'Strikes with no middle stage',change:'Centre detent magnet removed',det:0,
-  feel:'The same two-way strikes, but with nothing in the middle, so the travel is smooth until it hits.',play:'Fast end-to-end pushes.'}),
- D('bucky',{id:'bucky-steps',src:'ours',n:'Buckyball end feedback, stepped',tag:'Several sticky stages',change:'Three detent magnets instead of one',det:3,f:['impact','jumps'],
-  feel:'More detent magnets should add more sticky stages on the way to each strike.',play:'Slow pushes to count the stages.'}),
- D('short',{id:'short-light',src:'ours',n:'Light short jumps',tag:'Quicker, softer jumps',change:'5 mm buckyball swapped for a 4 mm one',balls:[['b',.5]],
-  feel:'A smaller, lighter ball should hop between magnets more quickly and softly.',play:'Slow and quick pushes to compare.'}),
- D('dual',{id:'dual-wide',src:'ours',n:'Wide-step snap',tag:'Fewer, bigger stages',change:'Three detent magnets instead of five',det:3,
-  feel:'Fewer, more spaced magnets should give fewer stages with more travel between them.',play:'Push up, release, and count the stages.'}),
- D('dense',{id:'dense-firm',src:'ours',n:'Dense stacked, firmer',tag:'Stiffer clicks, same short travel',change:'Both springs are the shorter piano steel',spr:'twopiano',
-  feel:'Two of the shorter springs should give firmer, denser clicks on the same ultra-short travel.',play:'Slow pushes for clicks; quick for stacks.'})
-];
-const ALL=[...OFF,...MORE];
-ALL.forEach(m=>{if(!m.strip)m.strip=['long','mech'].includes(m.base||m.id)?'long':'end';});
-const FILTERS=[['all','All'],['impact','End impact'],['clicks','Clicks'],['jumps','Magnetic jumps'],['slide','Long slide']];
-
 /* ---------- Shared ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -846,113 +732,10 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const bars=v=>`<span class="bars">${[0,1,2,3,4].map(i=>`<i class="${i<v?'on':''}"></i>`).join('')}</span>`;
 const INK='#3a3d42';
 // Torx screw head, as drawn in the manuals
-function torx(x,y,r=4.2){let p='';for(let i=0;i<12;i++){const a=i*Math.PI/6-Math.PI/2,rr=i%2?r*.36:r*.68;p+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(2)+','+(y+rr*Math.sin(a)).toFixed(2);}
-  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#d3d5d9" stroke="${INK}" stroke-width=".9"/><path d="${p}Z" fill="${INK}"/>`;}
-
-/* ---------- TITA drawing ---------- */
-function diagram(m){
-  const W=300,H=304,T=24,Bt=292,mid=(T+Bt)/2,sx=28,ax=94,bx=180,px=268,det=DET[m.det]||[];
-  const yOf=y=>T+40+y*(Bt-T-80);
-  const lab=(t,x)=>`<text x="${x}" y="13" text-anchor="middle" font-size="8" fill="#6b7077" font-family="var(--mono)" letter-spacing=".6">${t}</text>`;
-  const st=`stroke="${INK}" stroke-width="1.1"`;
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Drawing: detent slot, body A, inside of body B and limit strip">`;
-  s+=lab('DETENT',sx)+lab('BODY A',ax)+lab('BODY B (INSIDE)',bx)+lab('STRIP',px);
-  // detent magnet slot: pink bar, round pockets
-  s+=`<rect x="${sx-13}" y="${T}" width="26" height="${Bt-T}" rx="13" fill="var(--sideA)" ${st}/>`;
-  for(let i=0;i<9;i++){const cy=T+22+i*((Bt-T-44)/8),on=det.includes(i);s+=`<circle cx="${sx}" cy="${cy}" r="7.2" fill="${on?'#fff':'#f7d3d6'}" ${st}/>`+(on?`<circle cx="${sx}" cy="${cy}" r="3" fill="none" stroke="#9aa0a6" stroke-width=".8"/>`:'');}
-  // body A: grey plate, orange pusher oval, torx screws in the corners
-  s+=`<rect x="${ax-27}" y="${T}" width="54" height="${Bt-T}" rx="12" fill="var(--body)" ${st}/>`;
-  s+=`<rect x="${ax-10}" y="${T+22}" width="20" height="${Bt-T-44}" rx="10" fill="var(--sideB)" ${st}/>`;
-  s+=`<line x1="${ax}" y1="${T+36}" x2="${ax}" y2="${Bt-36}" stroke="${INK}" stroke-opacity=".35" stroke-width="1.4"/>`;
-  [[ax-17,T+11],[ax+17,T+11],[ax-17,Bt-11],[ax+17,Bt-11]].forEach(([x,y])=>s+=torx(x,y,4));
-  // body B inside: pink plate
-  s+=`<rect x="${bx-40}" y="${T}" width="80" height="${Bt-T}" rx="12" fill="var(--sideA)" ${st}/>`;
-  // return-magnet eyelets
-  [['top',T+15],['bottom',Bt-15]].forEach(([p,y])=>{const on=m.ret.includes(p);s+=`<circle cx="${bx-22}" cy="${y}" r="7" fill="${on?'#fff':'#f7d3d6'}" ${st}/><circle cx="${bx-22}" cy="${y}" r="2.4" fill="${on?'#9aa0a6':'none'}" stroke="${INK}" stroke-width=".7"/>`;});
-  // grey limit blocks with U notch
-  const block=(y,fill)=>fill&&m.blockMag==='5x6'?`<rect x="${bx-36}" y="${y}" width="32" height="30" rx="4" fill="#2a2c30" stroke="${INK}" stroke-width="1.1"/><text x="${bx-20}" y="${y+27}" text-anchor="middle" font-size="5.5" fill="#c9ccd1" font-family="var(--mono)">EVA</text><rect x="${bx-26}" y="${y+4}" width="12" height="17" rx="2" fill="#fff" stroke="${INK}" stroke-width=".8"/>`:`<path d="M${bx-36},${y} h32 v9 h-9 v12 h9 v9 h-32z" fill="${fill?'#c6c9ce':'none'}" stroke="${INK}" stroke-width="1.1" ${fill?'':'stroke-dasharray="3 2"'}/>`+(fill?`<rect x="${bx-27}" y="${y+8}" width="10" height="14" rx="2" fill="#fff" stroke="${INK}" stroke-width=".8"/>`:'');
-  s+=block(T+32,m.blocks>=1)+block(Bt-62,m.blocks===2);
-  // centre panel with torx screws
-  s+=`<rect x="${bx-36}" y="${mid-26}" width="32" height="52" rx="5" fill="#f7d3d6" ${st}/>`;
-  [[-8,-14],[8,-14],[-8,14],[8,14]].forEach(([dx,dy])=>s+=torx(bx-20+dx,mid+dy,4));
-  // ball channel: open orange channel with the braided wavy track down its left edge
-  const chX=bx+3,chW=34,wx=bx+11;
-  s+=`<rect x="${chX}" y="${T+8}" width="${chW}" height="${Bt-T-16}" rx="9" fill="#f8c79a" ${st}/>`;
-  let p1=`M${wx-5},${T+14}`,p2=`M${wx+5},${T+14}`,flip=1;
-  for(let y=T+14;y<Bt-24;y+=12){p1+=` Q${wx+(flip?10:-10)},${y+6} ${wx+(flip?5:-5)},${y+12}`;p2+=` Q${wx+(flip?-10:10)},${y+6} ${wx+(flip?-5:5)},${y+12}`;flip=!flip;}
-  s+=`<path d="${p1}" fill="none" stroke="${INK}" stroke-width=".9"/><path d="${p2}" fill="none" stroke="${INK}" stroke-width=".9"/>`;
-  // buckyballs ride the wavy track (left); ceramic balls sit beside them in the open channel (right)
-  const solo=m.balls.length===1;
-  m.balls.forEach(([t,y])=>{const cy=yOf(y);
-    if(t==='B'){const cx=solo?bx+20:wx+1;s+=`<circle cx="${cx}" cy="${cy}" r="8.5" fill="var(--bucky)" stroke="var(--bucky-rim)" stroke-width="2"/>`;}
-    else if(t==='b'){const cx=solo?bx+20:wx+1;s+=`<circle cx="${cx}" cy="${cy}" r="6.5" fill="var(--bucky)" stroke="var(--bucky-rim)" stroke-width="2"/>`;}
-    else if(t==='M'){const cx=solo?bx+20:wx+1;s+=`<rect x="${cx-6}" y="${cy-8}" width="12" height="16" rx="3" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`;}
-    else if(t==='C')s+=`<circle cx="${bx+26}" cy="${cy}" r="7.5" fill="var(--ceramic)" ${st}/>`;
-    else s+=`<circle cx="${bx+24}" cy="${cy}" r="9.5" fill="var(--ceramic)" stroke="${INK}" stroke-width="1.4"/>`;});
-  // limit strip, as in the manual: two rails, an end hole at each end, and ONE pair of spring holes,
-  // each with a small screw hole beside it. End feedback strip has the pair in the middle;
-  // the long slide plate (POM) strip has it lower down.
-  const longStrip=m.strip?m.strip==='long':['long','mech'].includes(m.base||m.id);
-  s+=`<rect x="${px-14}" y="${T}" width="28" height="${Bt-T}" rx="7" fill="#f2a585" ${st}/>`;
-  s+=`<line x1="${px-10}" y1="${T+3}" x2="${px-10}" y2="${Bt-3}" stroke="${INK}" stroke-width=".7" stroke-opacity=".6"/><line x1="${px+10}" y1="${T+3}" x2="${px+10}" y2="${Bt-3}" stroke="${INK}" stroke-width=".7" stroke-opacity=".6"/>`;
-  [T+11,Bt-11].forEach(y=>s+=`<circle cx="${px}" cy="${y}" r="5" fill="#f7c4ad" ${st}/><circle cx="${px}" cy="${y}" r="2.8" fill="none" stroke="${INK}" stroke-width=".7"/>`);
-  const sp=SPR[m.spr].length,c0=longStrip?T+(Bt-T)*.66:mid-4,pair=[c0,c0+15];
-  const springAt=sp===2?[0,1]:sp===1?[1]:[],screwAt=m.screws===2?[0,1]:m.screws===1?[1]:[];
-  pair.forEach((y,i)=>{
-    s+=springAt.includes(i)?`<circle cx="${px-3}" cy="${y}" r="6" fill="#fff" ${st}/>`:`<circle cx="${px-3}" cy="${y}" r="6" fill="#f7c4ad" ${st}/><circle cx="${px-3}" cy="${y}" r="3.6" fill="none" stroke="${INK}" stroke-width=".7"/>`;
-    s+=`<circle cx="${px+7}" cy="${y}" r="2.6" fill="${screwAt.includes(i)?INK:'#f7e3d6'}" stroke="${INK}" stroke-width=".7"/>`;});
-  return s+'</svg>';
-}
-const LEG=`<div class="legend"><span><i style="background:var(--bucky)"></i>Buckyball</span><span><i style="background:var(--ceramic)"></i>Ceramic</span><span><i style="background:#fff"></i>Magnet or spring</span><span><i style="background:#c6c9ce;border-radius:2px"></i>Limit block</span><span><i style="background:#2a2c30;border-radius:2px"></i>EVA pad</span><span><i style="background:${INK}"></i>Limit screw</span><span><i style="background:none;border-style:dashed"></i>Empty</span></div>`;
 const drawBox=(svg,leg,capt)=>`<div class="drawing">${svg}${leg||''}${capt?`<p class="cap">${capt}</p>`:''}</div>`;
-function inout(m){
-  const y=[],n=[],B=m.balls.filter(b=>'Bb'.includes(b[0])).length,C=m.balls.filter(b=>b[0]==='C').length;
-  if(m.det)y.push(`${cap(words[m.det])} 4x1 magnet${m.det>1?'s':''} in the detent slot`);else n.push('No detent magnets');
-  if(m.blocks)y.push(m.blockMag==='5x6'?`${m.blocks===2?'5x6 magnets at both ends':'A 5x6 magnet at the top'}, on EVA pads (no limit block)`:`${m.blocks===2?'Two limit blocks':'One limit block (top)'} with 5x4 magnets`);else n.push('No end magnets or limit blocks');
-  if(m.ret.length)y.push(`${m.ret.length===2?'Two return magnets':`One return magnet (${m.ret[0]})`}`);else n.push('No return magnets');
-  const bc={};m.balls.forEach(b=>bc[b[0]]=(bc[b[0]]||0)+1);
-  if(m.balls.length)y.push('Track: '+Object.entries(bc).map(([k,v])=>`${v}× ${BALLNAME[k]}`).join(', '));else n.push('Track empty');
-  y.push(m.strip==='long'?'Long slide plate (POM) strip':'End feedback strip');
-  if(SPR[m.spr].length)y.push(`${SPR[m.spr].length===2?'Two springs: '+SPR[m.spr].join(' + '):'Spring: '+SPR[m.spr][0]}, with ${SPR[m.spr].length===2?'3 mm balls':'a 3 mm ball'}`);else n.push('No spring ball');
-  if(m.screws)y.push(`${m.screws===2?'Two limit screws':'One limit screw (centre)'}`);else n.push('No limit screw');
-  return ioList(y,n);
-}
 const ioList=(y,n)=>`<ul class="inout">${y.map(x=>`<li><span class="y">✓</span><span>${esc(x)}</span></li>`).join('')}${n.map(x=>`<li><span class="n">✕</span><span>${esc(x)}</span></li>`).join('')}</ul>`;
 const partList=c=>`<div class="parts">${Object.entries(c).map(([k,q])=>`<span class="part"><b>${typeof q==='number'?q+'×':esc(q)}</b>${esc(k)}</span>`).join('')}</div>`;
-function parts(m){
-  const c={};const add=(k,q=1)=>c[k]=(c[k]||0)+q;
-  if(m.det)add('4x1 magnet',m.det);if(m.blocks){if(m.blockMag==='5x6'){add('EVA pad',m.blocks);add('5x6 magnet',m.blocks);}else{add('limit block',m.blocks);add('5x4 magnet',m.blocks);}}if(m.ret.length)add('4x3 return magnet',m.ret.length);
-  m.balls.forEach(b=>add(BALLNAME[b[0]]));SPR[m.spr].forEach(x=>add(x.split(' 0.')[0]+' spring'));if(SPR[m.spr].length){add('3 mm zirconia ball',SPR[m.spr].length);}
-  if(m.spr==='factory'||m.spr==='piano')add('brass plunger');if(m.screws)add('M2x5 screw',m.screws);
-  return partList(c);
-}
 const stepsBox=s=>`<details class="steps"><summary>Steps to set it up</summary><ol>${s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`;
-function steps(m){
-  const s=['Rest it on a metal surface, open it, and keep small parts in a dish.'];
-  s.push(m.det?`Fit ${words[m.det]} 4x1 magnet${m.det>1?'s':''} in the detent slot${m.det===1?' at the centre':m.det===5?', one in every other hole':', spaced out'}, narrow edge facing outward.`:'Empty the detent magnet slot.');
-  s.push(m.blocks?(m.blockMag==='5x6'?`Take out the limit block${m.blocks>1?'s':''}. Put a black EVA pad where each block was (${m.blocks===2?'at each end':'at the top'}) and sit a 5x6 magnet in its hole, bare face towards the track. The pad holds the magnet in position; nothing goes between the magnet and the buckyball.`:`Fit ${m.blocks===2?'a limit block at each end':'a limit block at the top'}, each with a 5x4 magnet. The block stops the magnet flying off while you work.`):'Take out the limit blocks and their magnets.');
-  if(m.ret.length)s.push(m.ret.length===2?'Fit a 4x3 return magnet at each end.':'Fit a 4x3 return magnet at the bottom.');
-  s.push(m.balls.length?`Load the track${m.balls.length>1?', top to bottom':''}: ${m.balls.slice().sort((a,b)=>a[1]-b[1]).map(b=>BALLNAME[b[0]]+('BbM'.includes(b[0])?(m.balls.length>1?' (left, in the wavy track)':' (in the channel)'):b[0]==='C'?' (right, beside the track)':' (right, in the channel)')).join(', ')}.`:'Leave the track empty.');
-  s.push(`Use the ${m.strip==='long'?'Long slide plate (POM) limit strip':'End feedback limit strip'}.`);
-  if(SPR[m.spr].length)s.push(SPR[m.spr].length===2?`Fit both springs (${SPR[m.spr].join(' and ')}), each with a 3 mm zirconia ball.`:`Fit the ${SPR[m.spr][0]} spring, centred, with the brass plunger and a 3 mm ball.`);
-  else s.push('Leave out the springs.');
-  s.push(m.screws?`Fit ${m.screws===2?'both limit screws':'the limit screw in the centre hole'}: start it, load the strip, two full turns, then check it's held. Don't overtighten.`:'No limit screw.');
-  s.push('Close it up and push both ways to check the feel.');
-  return stepsBox(s);
-}
-const SRCN={off:'Official',var:'Manual variant',ours:'Our idea'};
-function sheetHTML(m,opts={}){
-  const base=m.base?OFF.find(x=>x.id===m.base):null;
-  return `<div class="head"><div class="row"><span class="src ${m.src}">${SRCN[m.src]||'Your mix'}</span><span class="label">${m.fam||''}</span></div>
-     <h2>${esc(m.n)}</h2><p>${esc(m.feel)}</p>
-     ${base?`<p class="changed">Based on <a href="#" data-go="${base.id}">${esc(base.n)}</a>: <b>${esc(m.change)}</b>.</p>`:''}</div>
-   ${simHTML()}
-   <div class="split">${drawBox(diagram(m),LEG)}
-     <div style="display:grid;gap:12px;align-content:start">${inout(m)}<div style="display:grid;gap:6px"><span class="label">Pull from the kit</span>${parts(m)}</div></div></div>
-   ${m.play?`<p class="play"><b>Play it:</b> ${esc(m.play)}</p>`:''}
-   ${steps(m)}${opts.nav?`<div class="nav"><button class="btn ghost" data-step="-1">← Previous</button><button class="btn" data-step="1">Next →</button></div>`:''}`;
-}
-
 /* ---------- Sound engine ---------- */
 let AC=null,soundOn=true;const lastT={};
 function ac(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';}catch(e){}try{if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A();}if(AC&&AC.state==='suspended')AC.resume();}catch(e){}return AC;}
@@ -981,25 +764,6 @@ function sfx(kind,m,v=1){
 }
 const VIB={mag:12,hi:6,lo:6,strike:[18,20,10],stack:[10,15,10,15,10],snap:16,jump:[10,25,12],stop:5,click:6};
 const EVN={mag:'magnet pull',hi:'high click',lo:'low click',strike:'end strike',stack:'stacked impact',snap:'magnetic end',jump:'jump stage',stop:'end stop'};
-function simModel(m){
-  const st=strikerOf(m),cer=m.balls.some(b=>b[0]==='C'),ns=SPR[m.spr].length,hits=!!(st&&cer&&(m.blocks||(ns&&m.det)));
-  const id=m.base||m.id,dense=id==='dense',E=[];
-  const travel=dense?.42:1;
-  if(st||m.balls.length)(DET[m.det]||[]).forEach(i=>E.push({p:.06+i/8*.88,k:'mag'}));
-  if(ns===1){let h=1;for(let p=.3;p<=.701;p+=.08){E.push({p,k:h?'hi':'lo'});h=!h;}}
-  if(ns===2){let h=1;const step=dense?.14:.07;for(let p=.08;p<=.921;p+=step){E.push({p,k:h?'hi':'lo'});h=!h;}}
-  if(id==='jump')E.push({p:.14,k:'jump'});
-  const endK=side=>{
-    if(hits&&dense)return 'stack';
-    if(hits&&(ns||(side==='top'?m.blocks>=1:m.blocks===2)))return 'strike';
-    if(m.ret.includes(side))return 'snap';
-    return 'stop';};
-  const home=m.ret.length===1?(m.ret[0]==='top'?0:1):(id==='dual'?0:null);
-  let nz=0;E.forEach(e=>nz+=e.k==='mag'?.35:.45);nz=nz/6+([endK('top'),endK('bottom')].filter(k=>k==='strike'||k==='stack').length)*1.1+(m.blockMag==='5x6'&&m.blocks?.5:0);
-  return {E,top:endK('top'),bot:endK('bottom'),travel,home,noise:Math.max(1,Math.min(5,Math.round(nz))),
-    play:(k,v)=>sfx(k,m,v),lab:k=>EVN[k]};
-}
-
 /* ---------- Track simulator (generic) ---------- */
 const sndBtn=()=>`<button class="chip" data-snd aria-pressed="${soundOn}">${soundOn?'Sound on':'Sound off'}</button>`;
 function bindSnd(el){el.querySelectorAll('[data-snd]').forEach(snd=>snd.addEventListener('click',()=>{soundOn=!soundOn;document.querySelectorAll('[data-snd]').forEach(b=>{b.setAttribute('aria-pressed',String(soundOn));b.textContent=soundOn?'Sound on':'Sound off';});}));}
@@ -1009,7 +773,6 @@ function simHTML(title='Try it · drag the pusher end to end',endsLabel=true,hin
   <div class="taprow">${tapBtn('-1','◀','Step back one click')}<span class="label">Or tap to step · feel each click on iPhone</span>${tapBtn('1','▶','Step forward one click')}</div>
   <div class="sim-meta"><span class="label">Noise</span><span data-noise></span><span class="label">Last</span><span class="last" data-last>–</span></div>
   <p class="hint">${hint}</p></div>`;}
-function mountSim(el,m){if(el)mountTrack(el,simModel(m));}
 function mountTrack(el,S){
   if(!el)return;const track=el.querySelector('.simtrack'),pusher=el.querySelector('.pusher'),marks=el.querySelector('.marks');
   const lo=(1-(S.travel||1))/2,hi=1-lo,PW=18;let p=lo,drag=null,n=0,raf=0;
@@ -1036,167 +799,6 @@ function mountTrack(el,S){
   set(lo);
 }
 
-/* ---------- TITA: Setups tab ---------- */
-let filter='all',cur='factory';
-const SN={factory:'Factory',long:'Long slide',mech:'Pure mechanical',bucky:'Buckyball',dense:'Dense stacked',jump:'Jumping ball',dual:'Dual-detent snap',short:'Short jumps',
- 'long-free':'No stop','short-crisp':'Crisp jumps','factory-strong':'Harder end hit','factory-centre':'Centre stop','factory-dense':'Denser click','factory-even':'Even top to bottom','long-strong':'Firm landing',
- 'bucky-smooth':'Smooth','bucky-steps':'Stepped','short-light':'Lighter jumps','dual-wide':'Wide steps','dense-firm':'Firmer'};
-const famOf=m=>m.base||m.id;
-const famList=id=>[OFF.find(o=>o.id===id),...MORE.filter(m=>m.base===id)];
-function vis(){return OFF.flatMap(o=>famList(o.id));}
-function renderList(){
-  const m=ALL.find(x=>x.id===cur),fam=famOf(m),vars=famList(fam);
-  $('#filters').innerHTML='';
-  $('#items').innerHTML=`<span class="label">The 8 official modes</span>
-   <div class="fams">${OFF.map(o=>{const n=famList(o.id).length-1;return `<button class="fam" data-fam="${o.id}" aria-pressed="${fam===o.id}"><span>${esc(SN[o.id])}</span>${n?`<span class="vn">+${n}</span>`:''}</button>`;}).join('')}</div>
-   ${vars.length>1?`<span class="label">${esc(SN[fam])} · versions</span><div class="chips">${vars.map(v=>`<button class="chip ver" data-id="${v.id}" aria-pressed="${cur===v.id}"><i class="dot ${v.src}"></i>${v.src==='off'?'Official':esc(SN[v.id])}</button>`).join('')}</div>`:''}`;
-  $('#items').querySelectorAll('[data-fam]').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.fam;renderList();renderSheet();}));
-  $('#items').querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.id;renderList();renderSheet();}));
-}
-function renderSheet(){
-  const m=ALL.find(x=>x.id===cur);$('#sheet').innerHTML=sheetHTML(m,{nav:true});mountSim($('#sheet [data-sim]'),m);
-  $('#sheet').querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{const v=vis(),i=v.findIndex(x=>x.id===cur);cur=v[(i+ +b.dataset.step+v.length)%v.length].id;renderList();renderSheet();if(matchMedia('(max-width:880px)').matches)$('#items').scrollIntoView({block:'start'});}));
-  $('#sheet').querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();cur=a.dataset.go;filter='all';renderList();renderSheet();}));
-}
-
-/* ---------- TITA: Mix tab ---------- */
-const KITMAX={B:5,b:4,C:5,L:2,M:1};
-const MIXDEF={det:0,blocks:2,blockMag:'5x4',ret:'none',seq:['C','B','C'],where:'bottom',strip:'end',spr:'factory',screws:'auto'};
-const mix=JSON.parse(JSON.stringify(MIXDEF));
-const OPTS=[
- ['det','Paragraph (detent) magnets, 4x1',[[0,'None'],[1,'1 · centre'],[3,'3'],[4,'4'],[5,'5 · every other hole']]],
- ['blocks','End magnets',[[0,'None'],[1,'Top only'],[2,'Both ends']]],
- ['blockMag','End magnet',[['5x4','5x4 in a limit block · stock'],['5x6','5x6 on an EVA pad · stronger']],m=>m.blocks>0],
- ['ret','Return magnets (4x3)',[['none','None'],['bottom','Bottom'],['top','Top'],['both','Both']]],
- ['strip','Limit strip',[['end','End feedback strip'],['long','Long slide plate strip']]],
- ['spr','Springs in the strip',[['none','None'],['factory','Ruida'],['piano','Piano steel'],['two','Ruida + piano'],['twopiano','Two piano']]],
- ['screws','Limit screws',[['auto','Auto · one per spring'],[0,'None'],[1,'1'],[2,'2']]]
-];
-const ADD=[['B','5 mm buckyball'],['b','4 mm buckyball'],['C','4.76 mm ceramic'],['L','5.5 mm ceramic'],['M','3 mm cylinder magnet']];
-function seqPos(n,where){const g=.085,c=where==='top'?.12+(n-1)*g/2:where==='middle'?.5:.88-(n-1)*g/2;return Array.from({length:n},(_,i)=>Math.max(.02,Math.min(.98,c+(i-(n-1)/2)*g)));}
-function mixMode(){
-  const ys=seqPos(mix.seq.length,mix.where),ns=SPR[mix.spr].length;
-  return {n:'Your mix',src:'mix',det:mix.det,blocks:mix.blocks,blockMag:mix.blockMag,ret:mix.ret==='both'?['top','bottom']:mix.ret==='none'?[]:[mix.ret],
-    balls:mix.seq.map((t,i)=>[t,ys[i]]),spr:mix.spr,screws:mix.screws==='auto'?ns:mix.screws,strip:mix.strip,feel:'',play:''};
-}
-function mixWarn(m){const W=[],ns=SPR[m.spr].length,cnt=k=>m.balls.filter(b=>b[0]===k).length;
-  if(m.balls.length>7)W.push('That many balls leaves almost no travel; the dense stacked mode uses seven.');
-  if(ns===2&&!m.balls.length)W.push('With two springs the manual puts a 5.5 mm ceramic ball in the track as a spacer.');
-  if(cnt('M'))W.push('The 3 mm cylinder magnet is the manual\'s suggestion; it isn\'t listed in the kit.');
-  if(m.det&&!m.balls.some(b=>'BbM'.includes(b[0])))W.push('Detent magnets need a buckyball or magnet in the track to pull on.');
-  if(m.screws<ns)W.push(`Each spring needs its own limit screw to hold the spring, plunger and ball in the strip. Add ${ns-m.screws} more, or pick Auto.`);
-  if(m.screws>ns)W.push(ns?'There are more limit screws than springs. The extra screw has nothing to hold: every official mode uses one screw per spring.':'Limit screws only hold the spring balls. With no springs, the manual fits none, and the limit blocks or magnets do the stopping.');
-  if(m.strip==='long'&&m.spr==='factory')W.push('The factory Ruida spring normally sits in the End feedback strip.');
-  return W;}
-function predict(m){
-  const L=[],W=[];const st=m.balls.find(b=>'BbM'.includes(b[0])),cer=m.balls.some(b=>b[0]==='C'),ns=SPR[m.spr].length;
-  const hits=st&&cer&&(m.blocks||(ns&&m.det));
-  if(st&&cer&&!hits&&m.det)L.push('Buckyballs and ceramic balls share the track, so the magnets pull them through in stages rather than striking an end.');
-  if(st&&cer&&!hits&&!m.det&&!m.blocks&&m.ret.length)L.push('The ceramics only space the bodies; the buckyball is there for the return magnet to pull, so the ends are soft rather than a strike.');
-  if(hits)L.push(`The ${BALLNAME[st[0]]} strikes the ceramic balls for an end impact${m.blocks?(m.blockMag==='5x6'?', made harder by the stronger end magnets':', pulled home by the end magnets'):': with no end magnets, it hits only as hard as you push'}.`);
-  else if(st&&m.det&&!cer)L.push('With no ceramic partner, the ball jumps from magnet to magnet rather than striking.');
-  else if(st&&!m.ret.length&&!m.blocks)L.push('The ball has little to react to; expect a loose, quiet slide.');
-  if(st&&st[0]==='b')L.push('The 4 mm ball is lighter: softer hits and quicker jumps.');
-  if(st&&st[0]==='M')L.push('A cylinder magnet in place of the ball gives crisper feedback at each magnet.');
-  if(m.det===1)L.push('One centre detent adds a single sticky stage mid-travel.');
-  if(m.det===3)L.push('Three detents give a few spaced stages.');
-  if(m.det===4)L.push('Four paragraph magnets, two near each end, give magnetic steps towards the ends and a clear run through the middle.');
-  if(m.det===5)L.push('Five detents give several short jumps.');
-  if(ns===1)L.push(m.spr==='piano'?'The short piano steel spring gives a firmer, denser click.':'The factory spring adds the mechanical high-low click.');
-  if(ns===2)L.push(m.spr==='twopiano'?'Two matching piano steel springs give firmer, denser clicks.':'Two springs give crisp high-low clicks.');
-  if(m.ret.length)L.push(ns?'The return magnet won\'t pull it home: the spring clicks hold the slider in place.':m.ret.length===2?'Return magnets at both ends add pull at each end of travel.':'A return magnet at the bottom pulls the slider home.');
-  if(!L.length)L.push('Very little fitted: expect a plain, quiet slide.');
-  if(!st&&cer)W.push('Ceramic balls need a buckyball to strike them; on their own they just roll.');
-  if(ns===2&&m.balls.length>5)W.push('Two springs plus a full track leaves very little travel; the dense stacked setup does this on purpose.');
-  if(ns&&!m.det&&!m.blocks&&!st)W.push('Clicks only: this is close to pure mechanical mode.');
-  const imp=(hits?2:0)+(m.blocks?(m.blockMag==='5x6'?2:1):0)+(m.ret.length?1:0);
-  const clk=ns?(ns===2?3:2)+(m.spr.includes('piano')?1:0):0;
-  const jmp=st&&!cer?Math.min(5,1+Math.ceil(m.det/2)):Math.ceil(m.det/3);
-  return {L,W,imp:Math.min(5,imp),clk:Math.min(5,clk),jmp:Math.min(5,jmp)};
-}
-function closest(m){
-  const f=x=>[x.det,x.blocks,x.ret.length,x.balls.some(b=>'BbM'.includes(b[0]))?1:0,x.balls.some(b=>b[0]==='C')?1:0,SPR[x.spr].length*2];
-  const a=f(m);let best=null,bd=1e9;OFF.forEach(o=>{const b=f(o),d=a.reduce((s,v,i)=>s+Math.abs(v-b[i])*(i===0?.5:1),0);if(d<bd){bd=d;best=o;}});return best;
-}
-/* Mixer rules, taken from how the manual's eight modes are built. Each issue says why, and offers a one-tap fix. */
-const isMag=k=>'BbM'.includes(k);
-function checkMix(m){
-  const I=[],ns=SPR[m.spr].length,seq=mix.seq,cnt=k=>seq.filter(x=>x===k).length,left=k=>KITMAX[k]-cnt(k),hasMag=seq.some(isMag);
-  const add=(lvl,msg,...fix)=>I.push({lvl,msg,fix:fix.filter(Boolean)});
-  const insertMid=k=>()=>{const i=Math.floor(seq.length/2);seq.splice(i,0,k);};
-  // the buckyball needs something magnetic to work against
-  if(hasMag&&!m.blocks&&!m.ret.length&&!m.det)add('err','Nothing pulls the buckyball: with no limit blocks, return magnets or detent magnets it just rolls loose.',['Add both limit blocks',()=>{mix.blocks=2;}],['Add 5 detent magnets',()=>{mix.det=5;}]);
-  // magnetic balls side by side clump together
-  for(let i=1;i<seq.length;i++)if(isMag(seq[i])&&isMag(seq[i-1])){add('err',`The ${BALLNAME[seq[i-1]]} and ${BALLNAME[seq[i]]} sit next to each other, so they snap together and move as one. The manual always separates them with ceramics (see Dual snap).`,left('C')>0?['Put a ceramic between them',()=>{seq.splice(i,0,'C');}]:null,['Remove one',()=>{seq.splice(i,1);}]);break;}
-  // ceramics need a striker or springs
-  if(cnt('C')&&!hasMag&&!ns)add('err','Ceramic balls aren\'t magnetic, so on their own nothing moves them; they just roll.',left('B')>0?['Add a 5 mm buckyball',insertMid('B')]:null);
-  // detents need something to pull on
-  if(m.det&&!hasMag)add('err','Detent magnets pull on a buckyball or magnet in the track; with neither, they do nothing.',left('B')>0?['Add a 5 mm buckyball',insertMid('B')]:null,['Remove the detent magnets',()=>{mix.det=0;}]);
-  // two springs need a spacer
-  if(ns===2&&!seq.length)add('err','With two springs and an empty track the two bodies aren\'t spaced. The manual puts a 5.5 mm ceramic ball in the track (Pure mechanical).',['Add a 5.5 mm ceramic',()=>{seq.push('L');}]);
-  // screws follow springs
-  if(m.screws<ns)add('err',`Each spring needs its own limit screw to hold the spring, plunger and ball in the strip. ${ns-m.screws} missing.`,['Set screws to Auto',()=>{mix.screws='auto';}]);
-  if(m.screws>ns)add('tip',ns?'More limit screws than springs: the extra one has nothing to hold.':'Limit screws only hold the spring balls. With no springs the manual fits none.',['Set screws to Auto',()=>{mix.screws='auto';}]);
-  // return magnets can't beat spring clicks
-  if(m.ret.length&&ns)add('err','Return magnets won\'t pull the slider home with springs in: the spring balls hold it in each click, and a small 4x3 magnet only pulls over the last few millimetres. The manual only uses return magnets with no springs (Long slide, Pure buckyball).',['Remove the springs',()=>{mix.spr='none';mix.screws='auto';}],['Remove return magnets',()=>{mix.ret='none';}]);
-  // end magnets against two springs: no official mode does it
-  if(m.blocks&&ns===2&&hasMag)add('tip','Two springs with end magnets isn\'t in any official mode. The factory setup pairs end magnets with one spring. Two spring balls hold the slider back harder, so expect a duller end hit.',['Use one spring',()=>{mix.spr='factory';mix.screws='auto';}]);
-  // the 5.5 spacer is only needed when nothing else is in the track
-  if(cnt('L')&&seq.length>1&&ns)add('tip','The 5.5 mm ceramic is only the spacer when it\'s the only ball in the track. With buckyballs in, the factory setup uses 4.76 mm ceramics. Sat between two buckyballs, a ceramic is held in place by their pull, so it won\'t rattle the way a loose spacer does.',['Swap it for a 4.76 mm ceramic',()=>{const i=seq.indexOf('L');seq[i]='C';}]);
-  // too full
-  if(seq.length>7)add('err','That many balls leaves almost no travel; the dense stacked mode uses seven.',['Remove the last ball',()=>{seq.pop();}]);
-  // softer notes
-  if(m.ret.length&&!hasMag)add('tip','Return magnets pull the buckyball home; with no buckyball they do nothing.',['Remove return magnets',()=>{mix.ret='none';}]);
-  if(m.blocks&&!hasMag)add('tip','With no buckyball the limit-block magnets have nothing to pull, so the blocks only act as end stops.',['Take the blocks out',()=>{mix.blocks=0;}]);
-  if(m.blocks===1&&!m.ret.includes('bottom')&&hasMag)add('tip','With one limit block at the top, the manual (Long slide) adds a return magnet at the bottom to pull the slider home.',['Add a bottom return magnet',()=>{mix.ret=mix.ret==='top'?'both':'bottom';}]);
-  if(m.strip==='long'&&m.spr==='factory')add('tip','The factory Ruida spring normally sits in the End feedback strip.',['Use the End feedback strip',()=>{mix.strip='end';}]);
-  if(m.strip==='end'&&!ns&&m.blocks===1)add('tip','Long slide setups use the Long slide plate strip.',['Use the Long slide plate strip',()=>{mix.strip='long';}]);
-  if(cnt('M'))add('tip','The 3 mm cylinder magnet is the manual\'s suggestion; it isn\'t listed in the kit.');
-  return I;
-}
-function checkHTML(I){
-  const e=I.filter(x=>x.lvl==='err').length,t=I.length-e;
-  const head=e?`<span class="chk bad">Won't work as set · ${e} issue${e>1?'s':''}</span>`:t?`<span class="chk ok">Works · ${t} tip${t>1?'s':''}</span>`:'<span class="chk ok">Works: follows the manual\'s rules</span>';
-  return `<div class="checks">${head}${I.length?`<ul class="feelbox">${I.map((x,i)=>`<li class="${x.lvl==='err'?'w':'tip'}">${esc(x.msg)}${x.fix.length?`<span class="fixes">${x.fix.map((f,j)=>`<button class="chip fix" data-fix="${i}.${j}">${esc(f[0])}</button>`).join('')}</span>`:''}</li>`).join('')}</ul>`:''}</div>`;
-}
-function renderMix(){
-  const left=k=>KITMAX[k]-mix.seq.filter(x=>x===k).length;
-  $('#mixctl').innerHTML=`<div class="head"><span class="src ours" style="justify-self:start">Your mix</span><h2>Mix your own</h2><p class="muted">Pick each part; the drawing, feel and simulator update as you go. It's a prediction from how the official setups behave, so test it by hand.</p></div>`+
-   OPTS.filter(o=>!o[3]||o[3](mix)).map(([k,l,o])=>`<div class="row"><span class="label">${l}</span><div class="chips">${o.map(([v,t])=>`<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${String(mix[k])===String(v)}">${t}</button>`).join('')}</div></div>`).join('')+
-   `<div class="row"><span class="label">Track, top to bottom</span>
-     <div class="chips">${mix.seq.length?mix.seq.map((t,i)=>`<span class="chip seqc"><i class="bdot ${t}"></i>${BALLNAME[t].replace(' ball','')}<button class="mv" data-up="${i}" aria-label="Move up" ${i?'':'disabled'}>↑</button><button class="mv" data-rm="${i}" aria-label="Remove">✕</button></span>`).join(''):'<span class="muted" style="font-size:.86rem">Empty</span>'}</div>
-     <div class="chips">${ADD.map(([k,t])=>`<button class="chip" data-add="${k}" ${left(k)>0?'':'disabled'}>+ ${t} <small class="muted">${left(k)} left</small></button>`).join('')}</div>
-     <span class="label" style="margin-top:4px">Sit them at</span><div class="chips">${[['top','Top end'],['middle','Middle'],['bottom','Bottom end']].map(([v,t])=>`<button class="chip" data-where="${v}" aria-pressed="${mix.where===v}">${t}</button>`).join('')}</div></div>`+
-   `<div class="nav"><button class="btn ghost" id="mixreset">Reset to factory</button><button class="btn ghost" id="mixclear">Empty the track</button></div>`;
-  const C=$('#mixctl');
-  C.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k,v=b.dataset.v;mix[k]=isNaN(+v)?v:+v;renderMix();}));
-  C.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{mix.seq.push(b.dataset.add);renderMix();}));
-  C.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>{mix.seq.splice(+b.dataset.rm,1);renderMix();}));
-  C.querySelectorAll('[data-up]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.up;if(i>0){[mix.seq[i-1],mix.seq[i]]=[mix.seq[i],mix.seq[i-1]];renderMix();}}));
-  C.querySelectorAll('[data-where]').forEach(b=>b.addEventListener('click',()=>{mix.where=b.dataset.where;renderMix();}));
-  $('#mixreset').addEventListener('click',()=>{Object.assign(mix,JSON.parse(JSON.stringify(MIXDEF)));renderMix();});
-  $('#mixclear').addEventListener('click',()=>{mix.seq=[];renderMix();});
-  const m=mixMode(),p=predict(m),c=closest(m),I=checkMix(m);
-  $('#mixsheet').innerHTML=`<div class="head"><span class="label">Predicted feel</span>
-     <div class="meter"><div><span class="label">End impact</span>${bars(p.imp)}</div><div><span class="label">Clicks</span>${bars(p.clk)}</div><div><span class="label">Magnetic jumps</span>${bars(p.jmp)}</div></div>
-     ${checkHTML(I)}
-     <ul class="feelbox">${p.L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-     <p class="changed">Closest official setup: <a href="#" data-open="${c.id}">${esc(c.n)}</a></p></div>
-   ${simHTML()}
-   <div class="split">${drawBox(diagram(m),LEG)}<div style="display:grid;gap:12px;align-content:start">${inout(m)}<div style="display:grid;gap:6px"><span class="label">Pull from the kit</span>${parts(m)}</div></div></div>${steps(m)}`;
-  mountSim($('#mixsheet [data-sim]'),m);
-  $('#mixsheet').querySelectorAll('[data-fix]').forEach(b=>b.addEventListener('click',()=>{const [i,j]=b.dataset.fix.split('.').map(Number);I[i].fix[j][1]();renderMix();}));
-  $('#mixsheet').querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();cur=a.dataset.open;filter='all';showTab('tita','setups');renderList();renderSheet();}));
-}
-function initTita(){
-  $('#kit').innerHTML=KIT.map(r=>r.length===1?`<tr class="g"><th colspan="3">${r[0]}</th></tr>`:`<tr><td>${esc(r[0])}</td><td class="q">${r[1]}</td><td>${esc(r[2])}</td></tr>`).join('');
-  renderList();renderSheet();renderMix();
-}
-
-/* =========================================================
-   Aura Sand Slim Pro (Ti), fancy play 8 × 6
-   ========================================================= */
-// corner: g grade, t thickness (mm), metal (mm spacer under magnet), hm: 'spacer' | 'pad' | null
 const AC8_STOCK={g:'N52',t:2,metal:0,hm:'padback'},AC8_PRO={g:'N52',t:2.5,metal:0,hm:'spacer'};
 const ASET=[
  {id:'stock',sk:1,src:'box',n:'Out of the box',tag:'Factory magnets',hold:5,mods:false,
@@ -2213,7 +1815,6 @@ function initGrooveUltra(){renderUgList();renderUgSheet();renderUgBuild();docume
    Hub: menu, routing, tabs
    ========================================================= */
 const GUIDES=[
- {id:'tita',n:'TITA Pro',by:'PEL Studio',kind:'magnetic + mechanical',type:'Modular magnetic + mechanical',count:`${ALL.length} setups`,blurb:'Buckyballs, detent magnets, limit blocks and spring balls: eight official modes from the manual plus twelve more worked out from them, and a mixer.',tabs:'tita'},
  {id:'groove',n:'MOT Groove',by:'MOT',kind:'bead and spring',type:'Bead and spring · push + rotate',count:'Groove and Groove Ultra',blurb:'The card plans and hole maps for the Groove and the Groove Ultra, with builders to try your own.',tabs:'groove'},
  {id:'aura',n:'Aura Sand Slim Pro',by:'Peacock',kind:'fancy play',type:'Floating · fancy play 8 × 6',count:`${ASET.length} magnet setups`,blurb:'N52 and N45 corner magnet setups with halfmoon spacers or pads, long halfmoon and foam pad options, and what each one changes.',tabs:'aura'},
  {id:'jj',n:'Creation Mountain / Shuriken / Joker',by:'JJ EDC',kind:'infinite slider',type:'Infinite slider · 6 × 8',count:'Standard and Mini',blurb:'The 14-magnet layouts these sliders share, in Standard and Mini (the Joker uses the Standard), a simulator of where Panel A holds, and a builder.',tabs:'jj'},
@@ -2223,7 +1824,6 @@ const GUIDES=[
  {id:'blade',n:'Blade Spinner',by:'Freak Mech Studio',kind:'spinner',type:'Spinner · video guide',count:'Single and dual rod',blurb:'Taking it apart, fitting the beads, and building single-rod or dual-rod mode.',tabs:'blade'}
 ];
 function thumb(id){
-  if(id==='tita')return diagram(OFF[0]);
   if(id==='groove')return gvDiagram(GPLANS[2].en.h);
   if(id==='jj')return jDiagram(jStock('std'));
   if(id==='pf')return pfDiagram(PFSTOCK);
@@ -2232,7 +1832,7 @@ function thumb(id){
   if(id==='blade')return '<img src="blade/thumb.jpg" alt="">';
   return aDiagram(ASET[1],{mid:'spacer',foam:'none'});
 }
-const CATS=[['Mechanical sliders',['tita','groove']],['Sliders',['aura','jj','pf','hf']],['Spinners',['blade','ego']]];
+const CATS=[['Mechanical sliders',['groove']],['Sliders',['aura','jj','pf','hf']],['Spinners',['blade','ego']]];
 function renderMenu(){
   const well=g=>`<button class="well" data-open-guide="${g.id}" style="--wa:var(--a-${g.id})"><div class="pic ${g.id==='ego'||g.id==='blade'?'photo':'drawing'}" style="border:0;border-radius:0">${thumb(g.id)}</div>
     <div class="txt"><span class="nm">${esc(g.n)}</span><span class="by">${esc(g.by)} · ${esc(g.kind)}</span><span class="ct">${esc(g.count)}</span></div></button>`;
@@ -2247,11 +1847,11 @@ document.querySelectorAll('.tabs[data-g]').forEach(tl=>tl.querySelectorAll('.tab
 const inited={};
 function route(){
   const id=(location.hash||'').replace(/^#\/?/,'');const g=GUIDES.find(x=>x.id===id);
-  ['home','tita','groove','aura','jj','pf','hf','ego','blade'].forEach(s=>$('#g-'+s).hidden=(g?g.id:'home')!==s);
+  ['home','groove','aura','jj','pf','hf','ego','blade'].forEach(s=>$('#g-'+s).hidden=(g?g.id:'home')!==s);
   document.querySelectorAll('.tabs[data-g]').forEach(t=>t.classList.toggle('on',!!g&&t.dataset.g===g.id));
   if(g)document.documentElement.dataset.g=g.id;else delete document.documentElement.dataset.g;document.querySelector('.topbar').hidden=!g;
   $('#back').hidden=!g;$('#hlabel').textContent=g?`${g.by} · ${g.type}`:'EDC Tuning';$('#htitle').textContent=g?g.n:'EDC Tuning';if(g&&g.id==='groove'&&$('#g-groove').dataset.model==='ultra')$('#htitle').textContent='MOT Groove Ultra';
-  if(g&&!inited[g.id]){inited[g.id]=1;if(g.id==='tita')initTita();if(g.id==='groove')initGroove();if(g.id==='aura'){renderAList();renderASheet();renderABuild();}if(g.id==='jj'){renderJList();renderJSheet();renderJBuild();}if(g.id==='pf'){renderPfList();renderPfSheet();renderPfBuild();}if(g.id==='hf'){renderHfList();renderHfSheet();renderHfBuild();}if(g.id==='ego')initVideos('#g-ego');if(g.id==='blade')initVideos('#g-blade');}
+  if(g&&!inited[g.id]){inited[g.id]=1;if(g.id==='groove')initGroove();if(g.id==='aura'){renderAList();renderASheet();renderABuild();}if(g.id==='jj'){renderJList();renderJSheet();renderJBuild();}if(g.id==='pf'){renderPfList();renderPfSheet();renderPfBuild();}if(g.id==='hf'){renderHfList();renderHfSheet();renderHfBuild();}if(g.id==='ego')initVideos('#g-ego');if(g.id==='blade')initVideos('#g-blade');}
   window.scrollTo(0,0);
 }
 $('#back').addEventListener('click',()=>{try{history.pushState('',document.title,location.pathname+location.search);}catch(e){location.hash='';}route();});
